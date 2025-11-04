@@ -1,15 +1,21 @@
 import java.util.Scanner;
 import humanResources.*;
 
+import Security.SecurityOfficer;
+
+import Security.VisitorSystem;
+import java.util.Scanner;
+
 public class Main {
     public static void main(String[] args) {
         Scanner scanner = new Scanner(System.in);
         HRSystem hrSystem = new HRSystem();
         HRManager hrManager = new HRManager(hrSystem);
+        VisitorSystem visitorSystem = new VisitorSystem(); // your subsystem
 
         int choice;
         do {
-            System.out.println("\n====== Mio Mio Fashion Management System ======");
+            System.out.println("\n====== ABC Fashion Management System ======");
             System.out.println("1. Human Resources");
             System.out.println("2. Production");
             System.out.println("3. Design");
@@ -30,7 +36,44 @@ public class Main {
                     System.out.println("Design module coming soon...");
                     break;
                 case 4:
-                    System.out.println("Security module coming soon...");
+                    System.out.println("\n--- Security Module ---");
+
+                    //dummy values
+                    SecurityOfficer officer = new SecurityOfficer(
+                            2001, "Alex Carter", "Security", "Security Officer", 42000.0, visitorSystem
+                    );
+
+                    // Menu for security operations
+                    int secChoice;
+                    do {
+                        System.out.println("\n--- Security Department Menu ---");
+                        System.out.println("1. Register Visitor");
+                        System.out.println("2. View All Visitors");
+                        System.out.println("3. Check-Out Visitor");
+                        System.out.println("4. Back to Main Menu");
+                        System.out.print("Enter your choice: ");
+                        secChoice = scanner.nextInt();
+                        scanner.nextLine();
+
+                        switch (secChoice) {
+                            case 1:
+                                officer.registerVisitor();
+                                break;
+                            case 2:
+                                visitorSystem.displayAllVisitors();
+                                break;
+                            case 3:
+                                System.out.print("Enter Visitor Email to Check Out: ");
+                                String email = scanner.nextLine();
+                                visitorSystem.checkOutVisitor(email);
+                                break;
+                            case 4:
+                                System.out.println("Returning to main menu...");
+                                break;
+                            default:
+                                System.out.println("Invalid option. Try again.");
+                        }
+                    } while (secChoice != 4);
                     break;
                 case 5:
                     System.out.println("Marketing module coming soon...");
