@@ -1,0 +1,17 @@
+package humanResources;
+public interface IEmployeeManager {
+    /**
+     * Adds a new employee to the system.
+     * @param employee Employee object to be added.
+     * @return true if successfully added, false if duplicate exists.
+     */
+    boolean addEmployee(Employee employee);
+
+    /**
+     * Checks if an employee with the given ID already exists.
+     * @param id Employee ID to check.
+     * @return true if duplicate exists, false otherwise.
+     */
+    boolean checkDuplicate(int id);
+}
+
