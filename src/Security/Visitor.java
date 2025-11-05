@@ -15,7 +15,7 @@ public class Visitor {
     private String reason;
     private String expectedFor;
     private String timeIn;
-    private String timeOut;
+    private LocalDateTime timeOut;
 
     public Visitor(String visitorID, String name, String email, String reason, String expectedFor) {
         this.visitorID = visitorID;
@@ -24,7 +24,7 @@ public class Visitor {
         this.reason = reason;
         this.expectedFor = expectedFor;
         this.timeIn = getCurrentTime();
-        this.timeOut = "";
+        this.timeOut = null;
     }
 
     public String getVisitorID() {
@@ -32,8 +32,9 @@ public class Visitor {
     }
 
     public boolean isActive() {
-        return timeOut == null || timeOut.isEmpty();
+        return timeOut == null;
     }
+
 
     private String getCurrentTime() {
         DateTimeFormatter formatter = DateTimeFormatter.ofPattern("yyyy-MM-dd HH:mm:ss");
@@ -52,18 +53,33 @@ public class Visitor {
 
     public void setTimeOutToNow() {
         DateTimeFormatter formatter = DateTimeFormatter.ofPattern("yyyy-MM-dd HH:mm:ss");
-        this.timeOut = LocalDateTime.now().format(formatter);
+        this.timeOut = LocalDateTime.now();
     }
+    public void setTimeIn(String timeIn) {
+        this.timeIn = timeIn;
+    }
+
+    public void setTimeOutFromString(String timeOutStr) {
+        try {
+            DateTimeFormatter formatter = DateTimeFormatter.ofPattern("yyyy-MM-dd HH:mm:ss");
+            this.timeOut = LocalDateTime.parse(timeOutStr, formatter);
+        } catch (Exception e) {
+
+            this.timeOut = LocalDateTime.parse(timeOutStr);
+        }
+    }
+
 
 
     @Override
     public String toString() {
+        DateTimeFormatter formatter = DateTimeFormatter.ofPattern("yyyy-MM-dd HH:mm:ss");
         return "Visitor ID: " + visitorID +
                 ", Name: " + name +
                 ", Reason: " + reason +
                 ", Email: " + email +
                 ", Expected For: " + expectedFor +
                 ", Time In: " + timeIn +
-                (timeOut.isEmpty() ? "" : ", Time Out: " + timeOut);
+                (timeOut == null ? "" : ", Time Out: " + timeOut.format(formatter));
     }
 }

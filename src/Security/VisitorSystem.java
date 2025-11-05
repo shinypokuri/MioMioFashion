@@ -44,6 +44,13 @@ public class VisitorSystem implements IVisitorSystem {
                 String[] parts = line.split(",");
                 if (parts.length >= 6) {
                     Visitor v = new Visitor(parts[0], parts[1], parts[2], parts[3], parts[4]);
+
+                    v.setTimeIn(parts[5]);
+
+                    if (parts.length >= 7 && !parts[6].equals("null") && !parts[6].isEmpty()) {
+                        v.setTimeOutFromString(parts[6]);
+                    }
+
                     visitors.add(v);
                 }
             }
@@ -51,6 +58,7 @@ public class VisitorSystem implements IVisitorSystem {
             System.out.println("Error loading visitors: " + e.getMessage());
         }
     }
+
 
     private void saveVisitorToFile(Visitor visitor) {
         try (BufferedWriter writer = new BufferedWriter(new FileWriter("visitors.txt", true))) {
