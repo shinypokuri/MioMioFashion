@@ -6,7 +6,7 @@ Maisha Rahman Chowdhury
 
 import java.util.Scanner;
 import Security.IVisitorSystem;
-import humanresources.Employee;
+import humanResources.Employee;;
 
 public class SecurityOfficer extends Employee {
     private IVisitorSystem visitorSystem;

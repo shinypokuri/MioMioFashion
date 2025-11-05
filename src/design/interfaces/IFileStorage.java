@@ -1,4 +1,4 @@
-package interfaces;
+package design.interfaces;
 
 import java.util.List;
 

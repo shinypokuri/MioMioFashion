@@ -1,3 +1,4 @@
+package design;
 import java.io.File;
 import java.io.FileWriter;
 import java.io.IOException;
@@ -7,8 +8,6 @@ import java.nio.file.Paths;
 import java.util.ArrayList;
 import java.util.List;
 import java.util.stream.Stream;
-
-import interfaces.IFileStorage;
 
 public class FileStorageManager implements IFileStorage {
     

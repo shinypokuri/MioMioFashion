@@ -1,12 +1,12 @@
+package design;
+import design.interfaces.ICollectionManager;
+import design.interfaces.IProductManager;
+
 import java.util.Scanner;
 import java.util.HashMap;
 import java.util.Map;
 import java.util.List;
 import java.util.ArrayList;
-
-import interfaces.IFileStorage;
-import interfaces.IProductManager;
-import interfaces.ICollectionManager;
 
 public class DesignManager {
     private ICollectionManager collectionManager;

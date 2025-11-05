@@ -1,15 +1,17 @@
 import java.util.Scanner;
 import humanResources.*;
 import Security.SecurityOfficer;
+import Marketing.*;
 import Security.VisitorSystem;
-import interfaces.IFileStorage;
-import production.*;
+import design.*;
 
 public class Main {
     public static void main(String[] args) {
         Scanner scanner = new Scanner(System.in);
         HRSystem hrSystem = new HRSystem();
         HRManager hrManager = new HRManager(hrSystem);
+        MarketingSystem marketingSystem = new MarketingSystem();
+        MarketingManager marketingManager = new MarketingManager(marketingSystem);
         VisitorSystem visitorSystem = new VisitorSystem(); // Security subsystem
 
         // Design system initialization
@@ -97,7 +99,7 @@ public class Main {
                     break;
 
                 case 5:
-                    System.out.println("Marketing module coming soon...");
+                    marketingManager.displayMenu(scanner);
                     break;
 
                 case 6:

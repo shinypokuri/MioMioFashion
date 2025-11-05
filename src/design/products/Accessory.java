@@ -1,4 +1,4 @@
-package products;
+package design.products;
 //import products.Product;
 
 public class Accessory extends Product {
