@@ -3,17 +3,15 @@ import humanResources.*;
 import Security.SecurityOfficer;
 import Marketing.*;
 import Security.VisitorSystem;
-import interfaces.IFileStorage;
+import design.*;
 
 public class Main {
     public static void main(String[] args) {
         Scanner scanner = new Scanner(System.in);
         HRSystem hrSystem = new HRSystem();
         HRManager hrManager = new HRManager(hrSystem);
-        VisitorSystem visitorSystem = new VisitorSystem(); // your subsystem
         MarketingSystem marketingSystem = new MarketingSystem();
         MarketingManager marketingManager = new MarketingManager(marketingSystem);
-        VisitorSystem visitorSystem = new VisitorSystem(); // Security subsystem
 
         // Design system initialization
         IFileStorage fileStorage = new FileStorageManager();
@@ -39,7 +37,10 @@ public class Main {
                     break;
 
                 case 2:
-                    System.out.println("Production module coming soon...");
+                    System.out.println("\n--- Production Department ---");
+                    production.ProductionSystem productionSystem = new production.ProductionSystem();
+                    production.ProductionManager productionManager = new production.ProductionManager(productionSystem);
+                    productionManager.initiateBatchCreation();
                     break;
 
                 case 3:

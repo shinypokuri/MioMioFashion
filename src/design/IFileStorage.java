@@ -1,3 +1,4 @@
+package design;
 import java.util.List;
 
 public interface IFileStorage {
