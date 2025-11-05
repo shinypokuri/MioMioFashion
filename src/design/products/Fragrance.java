@@ -82,7 +82,7 @@ public class Fragrance extends Product {
         sb.append("BaseNotes:").append(String.join(",", baseNotes)).append("\n");
         sb.append("Concentration:").append(concentration).append("\n");
         sb.append("BottleDesign:").append(bottleDesign).append("\n");
-        sb.append("MaterialIDs:").append(String.join(",", materialIDs)).append("\n");
+        sb.append("MaterialIDs:").append(String.join(",", materials)).append("\n");
         sb.append("PRODUCT_END\n");
         return sb.toString();
     }

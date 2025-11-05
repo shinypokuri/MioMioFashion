@@ -97,9 +97,8 @@ public class CollectionManager implements ICollectionManager {
         return success;
     }
 
-    // Fix these type issues
     @Override
-    public java.util.Collection getCollection(String collectionID) {
-        return (java.util.Collection) collectionCache.get(collectionID);
+    public Object getCollection(String collectionID) {
+        return collectionCache.get(collectionID);
     }
 }

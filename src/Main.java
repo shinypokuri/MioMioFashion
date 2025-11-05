@@ -1,10 +1,8 @@
 import java.util.Scanner;
 import humanResources.*;
-
 import Security.SecurityOfficer;
-
 import Security.VisitorSystem;
-import java.util.Scanner;
+import interfaces.IFileStorage;
 
 public class Main {
     public static void main(String[] args) {
@@ -12,6 +10,11 @@ public class Main {
         HRSystem hrSystem = new HRSystem();
         HRManager hrManager = new HRManager(hrSystem);
         VisitorSystem visitorSystem = new VisitorSystem(); // your subsystem
+        
+        // Design system initialization
+        IFileStorage fileStorage = new FileStorageManager();
+        Designer designer = new Designer("D001", "Jane Smith", "Fashion Design", "jane.smith@abcfashion.com");
+        DesignManager designManager = new DesignManager(fileStorage, designer);
 
         int choice;
         do {
@@ -33,7 +36,7 @@ public class Main {
                     System.out.println("Production module coming soon...");
                     break;
                 case 3:
-                    System.out.println("Design module coming soon...");
+                    designManager.displayMenu();
                     break;
                 case 4:
                     System.out.println("\n--- Security Module ---");
