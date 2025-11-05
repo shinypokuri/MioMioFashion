@@ -12,6 +12,7 @@ public class Main {
         HRManager hrManager = new HRManager(hrSystem);
         MarketingSystem marketingSystem = new MarketingSystem();
         MarketingManager marketingManager = new MarketingManager(marketingSystem);
+        VisitorSystem visitorSystem = new VisitorSystem(); // Security subsystem
 
         // Design system initialization
         IFileStorage fileStorage = new FileStorageManager();
