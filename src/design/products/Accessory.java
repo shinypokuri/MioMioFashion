@@ -1,5 +1,5 @@
 package products;
-//import products.Product;
+
 
 public class Accessory extends Product {
     private String accessoryType;

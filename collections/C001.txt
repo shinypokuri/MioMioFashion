@@ -1,11 +1,11 @@
 COLLECTION_START
 CollectionID:C001
-CollectionName:Bubbles
+CollectionName:a
 Season:Spring
-DesignTheme:Bubbles
-PriceTier:Luxury
+DesignTheme:A
+PriceTier:Budget
 Status:Draft
 CreationDate:2025-11-04
 DesignerID:D001
-ProductIDs:P001
+ProductIDs:
 COLLECTION_END

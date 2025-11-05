@@ -69,6 +69,16 @@ public class DesignManager {
         String designTheme = scanner.nextLine();
         System.out.print("Enter Price Tier (Budget/Mid-Range/Luxury): ");
         String priceTier = scanner.nextLine();
+        
+        // Add status selection
+        System.out.print("Enter Status (Draft/Ready for Review): ");
+        String status = scanner.nextLine();
+        
+        // Validate status input
+        if (!status.equalsIgnoreCase("Draft") && !status.equalsIgnoreCase("Ready for Review")) {
+            System.out.println("Invalid status. Setting to 'Draft' by default.");
+            status = "Draft";
+        }
 
         String collectionID = collectionManager.createCollection(
             collectionName, season, designTheme, priceTier, designer.getDesignerID()
@@ -250,4 +260,3 @@ public class DesignManager {
         }
     }
 }
-
