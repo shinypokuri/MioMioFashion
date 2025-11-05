@@ -1,5 +1,4 @@
-package design;
-
+package products;
 import java.util.ArrayList;
 import java.util.List;
 
@@ -10,7 +9,7 @@ public abstract class Product {
     protected String description;
     protected double basePrice;
     protected String collectionID;
-    protected List<String> materialIDs;
+    protected List<String> materials;
 
     public Product(String productID, String productName, String category, 
                    String description, double basePrice, String collectionID) {
@@ -20,7 +19,7 @@ public abstract class Product {
         this.description = description;
         this.basePrice = basePrice;
         this.collectionID = collectionID;
-        this.materialIDs = new ArrayList<>();
+        this.materials = new ArrayList<>();
     }
 
    
@@ -30,20 +29,22 @@ public abstract class Product {
     public String getDescription() { return description; }
     public double getBasePrice() { return basePrice; }
     public String getCollectionID() { return collectionID; }
-    public List<String> getMaterialIDs() { return materialIDs; }
+    public List<String> getMaterialIDs() { return materials; }
 
   
     public void setProductName(String productName) { this.productName = productName; }
     public void setDescription(String description) { this.description = description; }
     public void setBasePrice(double basePrice) { this.basePrice = basePrice; }
 
-    public void addMaterial(String materialID) {
-        if (!materialIDs.contains(materialID)) {
-            materialIDs.add(materialID);
+    public void addMaterial(String material) {
+        if (!materials.contains(material)) {
+            materials.add(material);
         }
     }
 
-    // Abstract methods 
+    
+
+    
     public abstract boolean validate();
     public abstract String toFileString();
 }

@@ -1,0 +1,253 @@
+import java.util.Scanner;
+import java.util.HashMap;
+import java.util.Map;
+import java.util.List;
+import java.util.ArrayList;
+
+import interfaces.IFileStorage;
+import interfaces.IProductManager;
+import interfaces.ICollectionManager;
+
+public class DesignManager {
+    private ICollectionManager collectionManager;
+    private IProductManager productManager;
+    private Designer designer;
+    private Scanner scanner;
+
+    public DesignManager(IFileStorage fileStorage, Designer designer) {
+        this.productManager = new ProductManager(fileStorage);
+        this.collectionManager = new CollectionManager(fileStorage, productManager);
+        this.designer = designer;
+        this.scanner = new Scanner(System.in);
+    }
+
+    public void displayMenu() {
+        int choice;
+        do {
+            System.out.println("\n--- Design Department Menu ---");
+            System.out.println("1. Create Collection");
+            System.out.println("2. Create Product");
+            System.out.println("3. Add Product to Collection");
+            System.out.println("4. Save Collection");
+            System.out.println("5. View Collection Details");
+            System.out.println("6. Back to Main Menu");
+            System.out.print("Enter your choice: ");
+            choice = scanner.nextInt();
+            scanner.nextLine(); // consume newline
+
+            switch (choice) {
+                case 1:
+                    createCollectionFlow();
+                    break;
+                case 2:
+                    createProductFlow();
+                    break;
+                case 3:
+                    addProductToCollectionFlow();
+                    break;
+                case 4:
+                    saveCollectionFlow();
+                    break;
+                case 5:
+                    viewCollectionFlow();
+                    break;
+                case 6:
+                    System.out.println("Returning to main menu...");
+                    break;
+                default:
+                    System.out.println("Invalid option. Try again.");
+            }
+        } while (choice != 6);
+    }
+
+    private void createCollectionFlow() {
+        System.out.print("Enter Collection Name: ");
+        String collectionName = scanner.nextLine();
+        System.out.print("Enter Season (Spring/Summer/Fall/Winter): ");
+        String season = scanner.nextLine();
+        System.out.print("Enter Design Theme: ");
+        String designTheme = scanner.nextLine();
+        System.out.print("Enter Price Tier (Budget/Mid-Range/Luxury): ");
+        String priceTier = scanner.nextLine();
+
+        String collectionID = collectionManager.createCollection(
+            collectionName, season, designTheme, priceTier, designer.getDesignerID()
+        );
+        if (collectionID != null) {
+            System.out.println("Collection created successfully! ID: " + collectionID);
+            designer.addCollection(collectionID);
+        } else {
+            System.out.println("Failed to create collection. Please check your input.");
+        }
+    }
+
+    private void createProductFlow() {
+        System.out.print("Enter Product Type (Garment/Accessory/Footwear/Fragrance): ");
+        String productType = scanner.nextLine();
+        System.out.print("Enter Collection ID (or leave empty if not assigned): ");
+        String collectionIDForProduct = scanner.nextLine();
+        if (collectionIDForProduct.isEmpty()) {
+            collectionIDForProduct = null;
+        }
+        System.out.print("Enter Product Name: ");
+        String productName = scanner.nextLine();
+        System.out.print("Enter Description: ");
+        String description = scanner.nextLine();
+        System.out.print("Enter Base Price: ");
+        double basePrice = scanner.nextDouble();
+        scanner.nextLine(); // consume newline
+
+        Map<String, Object> details = new HashMap<>();
+        details.put("productName", productName);
+        details.put("description", description);
+        details.put("basePrice", basePrice);
+
+        // Collect product-specific details
+        if (productType.equalsIgnoreCase("Garment")) {
+            System.out.print("Enter Garment Type: ");
+            details.put("garmentType", scanner.nextLine());
+            System.out.print("Enter Fabric Type: ");
+            details.put("fabricType", scanner.nextLine());
+            System.out.print("Enter Embellishments: ");
+            details.put("embellishments", scanner.nextLine());
+            System.out.print("Enter Colors (comma-separated): ");
+            String colorsInput = scanner.nextLine();
+            if (!colorsInput.isEmpty()) {
+                List<String> colors = new ArrayList<>();
+                for (String color : colorsInput.split(",")) {
+                    colors.add(color.trim());
+                }
+                details.put("colors", colors);
+            }
+            System.out.print("Enter Sizes (comma-separated): ");
+            String sizesInput = scanner.nextLine();
+            if (!sizesInput.isEmpty()) {
+                List<String> sizes = new ArrayList<>();
+                for (String size : sizesInput.split(",")) {
+                    sizes.add(size.trim());
+                }
+                details.put("sizes", sizes);
+            }
+        } else if (productType.equalsIgnoreCase("Accessory")) {
+            System.out.print("Enter Accessory Type: ");
+            details.put("accessoryType", scanner.nextLine());
+            System.out.print("Enter Primary Material: ");
+            details.put("primaryMaterial", scanner.nextLine());
+            System.out.print("Enter Hardware Finish: ");
+            details.put("hardwareFinish", scanner.nextLine());
+            System.out.print("Enter Dimensions: ");
+            details.put("dimensions", scanner.nextLine());
+        } else if (productType.equalsIgnoreCase("Footwear")) {
+            System.out.print("Enter Shoe Type: ");
+            details.put("shoeType", scanner.nextLine());
+            System.out.print("Enter Leather Type: ");
+            details.put("leatherType", scanner.nextLine());
+            System.out.print("Enter Heel Height: ");
+            details.put("heelHeight", scanner.nextLine());
+            System.out.print("Enter Sole Type: ");
+            details.put("soleType", scanner.nextLine());
+            System.out.print("Enter Sizes (comma-separated): ");
+            String sizesInput = scanner.nextLine();
+            if (!sizesInput.isEmpty()) {
+                List<String> sizes = new ArrayList<>();
+                for (String size : sizesInput.split(",")) {
+                    sizes.add(size.trim());
+                }
+                details.put("sizes", sizes);
+            }
+        } else if (productType.equalsIgnoreCase("Fragrance")) {
+            System.out.print("Enter Scent Family: ");
+            details.put("scentFamily", scanner.nextLine());
+            System.out.print("Enter Concentration: ");
+            details.put("concentration", scanner.nextLine());
+            System.out.print("Enter Bottle Design: ");
+            details.put("bottleDesign", scanner.nextLine());
+            System.out.print("Enter Top Notes (comma-separated): ");
+            String topNotesInput = scanner.nextLine();
+            if (!topNotesInput.isEmpty()) {
+                List<String> topNotes = new ArrayList<>();
+                for (String note : topNotesInput.split(",")) {
+                    topNotes.add(note.trim());
+                }
+                details.put("topNotes", topNotes);
+            }
+            System.out.print("Enter Middle Notes (comma-separated): ");
+            String middleNotesInput = scanner.nextLine();
+            if (!middleNotesInput.isEmpty()) {
+                List<String> middleNotes = new ArrayList<>();
+                for (String note : middleNotesInput.split(",")) {
+                    middleNotes.add(note.trim());
+                }
+                details.put("middleNotes", middleNotes);
+            }
+            System.out.print("Enter Base Notes (comma-separated): ");
+            String baseNotesInput = scanner.nextLine();
+            if (!baseNotesInput.isEmpty()) {
+                List<String> baseNotes = new ArrayList<>();
+                for (String note : baseNotesInput.split(",")) {
+                    baseNotes.add(note.trim());
+                }
+                details.put("baseNotes", baseNotes);
+            }
+        }
+
+        String productID = productManager.createProduct(
+            productType, collectionIDForProduct, details
+        );
+        if (productID != null) {
+            System.out.println("Product created successfully! ID: " + productID);
+            if (collectionIDForProduct != null) {
+                collectionManager.addProductToCollection(collectionIDForProduct, productID);
+            }
+        } else {
+            System.out.println("Failed to create product. Please check your input.");
+        }
+    }
+
+    private void addProductToCollectionFlow() {
+        System.out.print("Enter Collection ID: ");
+        String collID = scanner.nextLine();
+        System.out.print("Enter Product ID: ");
+        String prodID = scanner.nextLine();
+
+        if (collectionManager.addProductToCollection(collID, prodID)) {
+            System.out.println("Product " + prodID + " added to collection " + collID);
+        } else {
+            System.out.println("Failed to add product to collection.");
+        }
+    }
+
+    private void saveCollectionFlow() {
+        System.out.print("Enter Collection ID to save: ");
+        String saveCollID = scanner.nextLine();
+
+        if (collectionManager.saveCollection(saveCollID)) {
+            System.out.println("Collection " + saveCollID + " saved successfully!");
+        } else {
+            System.out.println("Failed to save collection.");
+        }
+    }
+
+    private void viewCollectionFlow() {
+        System.out.print("Enter Collection ID to view: ");
+        String viewCollID = scanner.nextLine();
+
+        Object collectionObj = collectionManager.getCollection(viewCollID);
+        if (collectionObj != null && collectionObj instanceof Collection) {
+            Collection collection = (Collection) collectionObj;
+            System.out.println("\n--- Collection Details ---");
+            System.out.println("Collection ID: " + collection.getCollectionID());
+            System.out.println("Name: " + collection.getCollectionName());
+            System.out.println("Season: " + collection.getSeason());
+            System.out.println("Design Theme: " + collection.getDesignTheme());
+            System.out.println("Price Tier: " + collection.getPriceTier());
+            System.out.println("Status: " + collection.getStatus());
+            System.out.println("Creation Date: " + collection.getCreationDate());
+            System.out.println("Designer ID: " + collection.getDesignerID());
+            System.out.println("Products: " + collection.getProductIDs());
+        } else {
+            System.out.println("Collection not found.");
+        }
+    }
+}
+
