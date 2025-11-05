@@ -1,10 +1,8 @@
 import java.util.Scanner;
 import humanResources.*;
-
 import Security.SecurityOfficer;
-
+import Marketing.*;
 import Security.VisitorSystem;
-import java.util.Scanner;
 
 public class Main {
     public static void main(String[] args) {
@@ -12,7 +10,8 @@ public class Main {
         HRSystem hrSystem = new HRSystem();
         HRManager hrManager = new HRManager(hrSystem);
         VisitorSystem visitorSystem = new VisitorSystem(); // your subsystem
-
+        MarketingSystem marketingSystem = new MarketingSystem();
+        MarketingManager marketingManager = new MarketingManager(marketingSystem);
         int choice;
         do {
             System.out.println("\n====== ABC Fashion Management System ======");
@@ -38,10 +37,9 @@ public class Main {
                 case 4:
                     System.out.println("\n--- Security Module ---");
 
-                    //dummy values
+                    // dummy values
                     SecurityOfficer officer = new SecurityOfficer(
-                            2001, "Alex Carter", "Security", "Security Officer", 42000.0, visitorSystem
-                    );
+                            2001, "Alex Carter", "Security", "Security Officer", 42000.0, visitorSystem);
 
                     // Menu for security operations
                     int secChoice;
@@ -76,7 +74,7 @@ public class Main {
                     } while (secChoice != 4);
                     break;
                 case 5:
-                    System.out.println("Marketing module coming soon...");
+                    marketingManager.displayMenu(scanner);
                     break;
                 case 6:
                     System.out.println("Exiting system. Goodbye!");
