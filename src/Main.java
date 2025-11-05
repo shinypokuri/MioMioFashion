@@ -3,6 +3,7 @@ import humanResources.*;
 import Security.SecurityOfficer;
 import Security.VisitorSystem;
 import interfaces.IFileStorage;
+import production.*;
 
 public class Main {
     public static void main(String[] args) {
@@ -35,7 +36,10 @@ public class Main {
                     break;
 
                 case 2:
-                    System.out.println("Production module coming soon...");
+                    System.out.println("\n--- Production Department ---");
+                    production.ProductionSystem productionSystem = new production.ProductionSystem();
+                    production.ProductionManager productionManager = new production.ProductionManager(productionSystem);
+                    productionManager.initiateBatchCreation();
                     break;
 
                 case 3:
