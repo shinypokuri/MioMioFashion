@@ -94,5 +94,12 @@ public class VisitorSystem implements IVisitorSystem {
         }
     }
 
-
+    public boolean checkActiveVisitor(String email) {
+        for (Visitor v : visitors) {
+            if (v.isActive() && v.getEmail().equalsIgnoreCase(email)) {
+                return true;
+            }
+        }
+        return false;
+    }
 }
