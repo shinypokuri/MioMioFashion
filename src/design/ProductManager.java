@@ -1,10 +1,13 @@
-package design;
-import design.interfaces.IProductManager;
-import design.products.*;
-
 import java.util.HashMap;
 import java.util.List;
 import java.util.Map;
+
+import interfaces.IProductManager;
+import products.Accessory;
+import products.Footwear;
+import products.Fragrance;
+import products.Garment;
+import products.Product;
 
 public class ProductManager implements IProductManager {
     private IFileStorage fileStorage;

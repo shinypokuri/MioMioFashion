@@ -1,7 +1,8 @@
-package design;
 import java.util.HashMap;
 import java.util.Map;
-import design.interfaces.*;
+
+import interfaces.ICollectionManager;
+import interfaces.IProductManager;
 
 public class CollectionManager implements ICollectionManager {
     private IFileStorage fileStorage;

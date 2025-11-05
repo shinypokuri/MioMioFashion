@@ -1,8 +1,8 @@
-package design;
-import design.interfaces.ICollectionManager;
-import design.interfaces.IProductManager;
-
 import java.util.Scanner;
+
+import interfaces.ICollectionManager;
+import interfaces.IProductManager;
+
 import java.util.HashMap;
 import java.util.Map;
 import java.util.List;

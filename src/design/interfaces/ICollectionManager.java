@@ -1,4 +1,4 @@
-package design.interfaces;
+package interfaces;
 
 public interface ICollectionManager {
     String createCollection(String collectionName, String season, 

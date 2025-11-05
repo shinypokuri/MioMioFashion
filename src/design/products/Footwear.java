@@ -1,4 +1,4 @@
-package design.products;
+package products;
 import java.util.ArrayList;
 import java.util.List;
 

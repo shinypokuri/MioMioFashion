@@ -1,9 +1,11 @@
 import java.util.Scanner;
+
+import Marketing.MarketingManager;
+import Marketing.MarketingSystem;
 import humanResources.*;
 import Security.SecurityOfficer;
-import Marketing.*;
 import Security.VisitorSystem;
-import design.*;
+
 
 public class Main {
     public static void main(String[] args) {
