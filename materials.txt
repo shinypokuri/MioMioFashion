@@ -1,0 +1,3 @@
+Cotton,90
+Silk,40
+Denim,70
