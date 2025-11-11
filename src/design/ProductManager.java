@@ -3,6 +3,7 @@ import java.util.List;
 import java.util.Map;
 
 import interfaces.IProductManager;
+import interfaces.IFileStorage;
 import products.Accessory;
 import products.Footwear;
 import products.Fragrance;
@@ -51,7 +52,11 @@ public class ProductManager implements IProductManager {
             productCache.put(productID, product);
             return productID;
         } else {
-            System.err.println("Product validation failed");
+            if (product == null) {
+                System.err.println("Product validation failed: Could not create product object");
+            } else {
+                System.err.println("Product validation failed: Product does not meet required criteria");
+            }
             return null;
         }
     }
@@ -202,12 +207,29 @@ public class ProductManager implements IProductManager {
     public boolean saveProduct(String productID) {
         Product product = productCache.get(productID);
         if (product == null) {
-            System.err.println("Product not found: " + productID);
+            System.err.println("Product not found in cache: " + productID);
+            System.err.println("Available products in cache: " + productCache.keySet());
             return false;
         }
 
         String filename = "products/" + productID + ".txt";
-        return fileStorage.writeToFile(filename, product.toFileString());
+        String fileContent = product.toFileString();
+        
+        if (fileContent == null || fileContent.isEmpty()) {
+            System.err.println("Error: Product toFileString() returned null or empty for: " + productID);
+            return false;
+        }
+        
+        System.out.println("Attempting to save product " + productID + " to " + filename);
+        boolean result = fileStorage.writeToFile(filename, fileContent);
+        
+        if (result) {
+            System.out.println("Successfully saved product file: " + filename);
+        } else {
+            System.err.println("Failed to save product file: " + filename);
+        }
+        
+        return result;
     }
 
     @Override

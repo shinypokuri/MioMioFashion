@@ -6,6 +6,7 @@ import humanResources.*;
 import production.*;
 import Security.SecurityOfficer;
 import Security.VisitorSystem;
+import interfaces.IFileStorage;
 
 
 public class Main {
@@ -19,7 +20,7 @@ public class Main {
 
         // Design system initialization
         IFileStorage fileStorage = new FileStorageManager();
-        Designer designer = new Designer("D001", "Jane Smith", "Fashion Design", "jane.smith@abcfashion.com");
+        Designer designer = new Designer("D001", "Mio Mio", "Fashion Design", "mio.mioh@miofashion.com");
         DesignManager designManager = new DesignManager(fileStorage, designer);
 
         int choice;

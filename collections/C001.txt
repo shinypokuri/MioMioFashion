@@ -1,11 +1,11 @@
 COLLECTION_START
 CollectionID:C001
-CollectionName:a
-Season:Spring
-DesignTheme:A
-PriceTier:Budget
+CollectionName:Mio
+Season:Fall
+DesignTheme:Cats
+PriceTier:Luxury
 Status:Draft
-CreationDate:2025-11-04
+CreationDate:2025-11-10
 DesignerID:D001
 ProductIDs:
 COLLECTION_END

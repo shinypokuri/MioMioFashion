@@ -8,27 +8,57 @@ import java.util.ArrayList;
 import java.util.List;
 import java.util.stream.Stream;
 
+import interfaces.IFileStorage;
+
 public class FileStorageManager implements IFileStorage {
     
     @Override
     public boolean writeToFile(String path, String data) {
         try {
+            if (data == null || data.isEmpty()) {
+                System.err.println("Error: Attempting to write null or empty data to: " + path);
+                return false;
+            }
+            
             Path filePath = Paths.get(path);
             File file = filePath.toFile();
+            
+            // Get absolute path for debugging
+            String absolutePath = file.getAbsolutePath();
+            System.out.println("Writing to file: " + absolutePath);
             
             // Create parent directories if they don't exist
             File parentDir = file.getParentFile();
             if (parentDir != null && !parentDir.exists()) {
-                parentDir.mkdirs();
+                boolean dirsCreated = parentDir.mkdirs();
+                System.out.println("Created parent directories: " + dirsCreated + " for " + parentDir.getAbsolutePath());
             }
             
             // Write to file
             try (FileWriter writer = new FileWriter(file)) {
                 writer.write(data);
+                writer.flush();
+                System.out.println("Data written to file. Size: " + data.length() + " characters");
             }
-            return true;
+            
+            // Verify file was created
+            if (file.exists()) {
+                long fileSize = file.length();
+                System.out.println("File exists. Size: " + fileSize + " bytes");
+                if (fileSize > 0) {
+                    return true;
+                } else {
+                    System.err.println("Warning: File was created but is empty: " + absolutePath);
+                    return false;
+                }
+            } else {
+                System.err.println("Error: File was not created: " + absolutePath);
+                return false;
+            }
         } catch (IOException e) {
-            System.err.println("Error writing to file: " + path + " - " + e.getMessage());
+            System.err.println("Error writing to file: " + path);
+            System.err.println("Exception: " + e.getClass().getSimpleName() + " - " + e.getMessage());
+            e.printStackTrace();
             return false;
         }
     }

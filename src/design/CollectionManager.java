@@ -3,6 +3,7 @@ import java.util.Map;
 
 import interfaces.ICollectionManager;
 import interfaces.IProductManager;
+import interfaces.IFileStorage;
 
 public class CollectionManager implements ICollectionManager {
     private IFileStorage fileStorage;
@@ -86,10 +87,21 @@ public class CollectionManager implements ICollectionManager {
 
         if (success) {
             // Also save all products in the collection
-            for (String productID : collection.getProductIDs()) {
-                if (!productManager.saveProduct(productID)) {
-                    System.err.println("Warning: Failed to save product " + productID);
+            int productCount = collection.getProductIDs().size();
+            if (productCount > 0) {
+                System.out.println("Saving " + productCount + " product(s) in collection...");
+                int savedCount = 0;
+                for (String productID : collection.getProductIDs()) {
+                    if (productManager.saveProduct(productID)) {
+                        System.out.println("  ✓ Product file saved: products/" + productID + ".txt");
+                        savedCount++;
+                    } else {
+                        System.err.println("  ✗ Warning: Failed to save product " + productID);
+                    }
                 }
+                System.out.println("Successfully saved " + savedCount + " of " + productCount + " product(s).");
+            } else {
+                System.out.println("No products in collection to save.");
             }
         }
 

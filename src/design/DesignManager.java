@@ -2,6 +2,7 @@ import java.util.Scanner;
 
 import interfaces.ICollectionManager;
 import interfaces.IProductManager;
+import interfaces.IFileStorage;
 
 import java.util.HashMap;
 import java.util.Map;
@@ -70,11 +71,11 @@ public class DesignManager {
         System.out.print("Enter Price Tier (Budget/Mid-Range/Luxury): ");
         String priceTier = scanner.nextLine();
         
-        // Add status selection
+
         System.out.print("Enter Status (Draft/Ready for Review): ");
         String status = scanner.nextLine();
         
-        // Validate status input
+  
         if (!status.equalsIgnoreCase("Draft") && !status.equalsIgnoreCase("Ready for Review")) {
             System.out.println("Invalid status. Setting to 'Draft' by default.");
             status = "Draft";
@@ -84,7 +85,14 @@ public class DesignManager {
             collectionName, season, designTheme, priceTier, designer.getDesignerID()
         );
         if (collectionID != null) {
+            Object collectionObj = collectionManager.getCollection(collectionID);
+            if (collectionObj != null && collectionObj instanceof Collection) {
+                Collection collection = (Collection) collectionObj;
+                collection.setStatus(status);
+            }
+            
             System.out.println("Collection created successfully! ID: " + collectionID);
+            System.out.println("Status set to: " + status);
             designer.addCollection(collectionID);
         } else {
             System.out.println("Failed to create collection. Please check your input.");
@@ -112,7 +120,7 @@ public class DesignManager {
         details.put("description", description);
         details.put("basePrice", basePrice);
 
-        // Collect product-specific details
+ 
         if (productType.equalsIgnoreCase("Garment")) {
             System.out.print("Enter Garment Type: ");
             details.put("garmentType", scanner.nextLine());
@@ -206,8 +214,22 @@ public class DesignManager {
         );
         if (productID != null) {
             System.out.println("Product created successfully! ID: " + productID);
+            
+            // Save the product file immediately
+            if (productManager.saveProduct(productID)) {
+                System.out.println("✓ Product file saved: products/" + productID + ".txt");
+            } else {
+                System.out.println("⚠ Warning: Product created but file could not be saved.");
+            }
+            
             if (collectionIDForProduct != null) {
-                collectionManager.addProductToCollection(collectionIDForProduct, productID);
+                if (collectionManager.addProductToCollection(collectionIDForProduct, productID)) {
+                    System.out.println("✓ Product " + productID + " added to collection " + collectionIDForProduct);
+                } else {
+                    System.out.println("⚠ Warning: Product created but could not be added to collection.");
+                }
+            } else {
+                System.out.println("Note: Product not assigned to a collection. Use option 3 to add it later.");
             }
         } else {
             System.out.println("Failed to create product. Please check your input.");
@@ -231,10 +253,16 @@ public class DesignManager {
         System.out.print("Enter Collection ID to save: ");
         String saveCollID = scanner.nextLine();
 
+        Object collectionObj = collectionManager.getCollection(saveCollID);
+        if (collectionObj != null && collectionObj instanceof Collection) {
+            Collection collection = (Collection) collectionObj;
+            System.out.println("\nCollection contains " + collection.getProductIDs().size() + " product(s): " + collection.getProductIDs());
+        }
+
         if (collectionManager.saveCollection(saveCollID)) {
-            System.out.println("Collection " + saveCollID + " saved successfully!");
+            System.out.println("\n✓ Collection " + saveCollID + " saved successfully!");
         } else {
-            System.out.println("Failed to save collection.");
+            System.out.println("✗ Failed to save collection.");
         }
     }
 

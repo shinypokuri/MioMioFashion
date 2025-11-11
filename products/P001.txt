@@ -1,14 +1,13 @@
 PRODUCT_START
 ProductID:P001
-ProductType:Garment
-ProductName:Bubble Shirt
-Description:Shirt with bubbles
+ProductType:Accessory
+ProductName:Mio Collar
+Description:Cat Collar
 BasePrice:10.0
 CollectionID:null
-GarmentType:Shirt
-FabricType:Cotton
-Colors:Blue,Red
-Sizes:XL,L,M,S
-Embellishments:NA
+AccessoryType:Cat Collar
+PrimaryMaterial:Cotton
+HardwareFinish:Matte
+Dimensions:10x10
 MaterialIDs:
 PRODUCT_END
