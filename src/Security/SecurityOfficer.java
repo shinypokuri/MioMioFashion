@@ -55,9 +55,9 @@ public class SecurityOfficer extends Employee {
             System.out.println("1. Register Visitor");
             System.out.println("2. Display All Visitors");
             System.out.println("3. Check-Out Visitor");
-            //System.out.println("4. Check if Visitor is Active");
-            System.out.println("4. Flag Suspicious Visitor");
-            System.out.println("5. Exit to Main Menu");
+            System.out.println("4. Check if Visitor is Active");
+            System.out.println("5. Flag Suspicious Visitor");
+            System.out.println("6. Exit to Main Menu");
             System.out.print("Enter your choice: ");
             secChoice = scanner.nextInt();
             scanner.nextLine();
@@ -75,10 +75,16 @@ public class SecurityOfficer extends Employee {
                     String email = scanner.nextLine();
                     visitorSystem.checkOutVisitor(email);
                     break;
-                    /*
+
                 case 4:
                     System.out.print("Enter Visitor Email to Check if Visitor is Active: ");
                     email = scanner.nextLine();
+
+                    if (!visitorSystem.isValidEmail(email)) {
+                        System.out.println("Invalid email format. Please try again.");
+                        break;
+                    }
+
                     boolean isActive = visitorSystem.checkActiveVisitor(email);
                     if (isActive) {
                         System.out.println("Visitor with email " + email + " is currently inside.");
@@ -86,15 +92,15 @@ public class SecurityOfficer extends Employee {
                         System.out.println("No active visitor found with this email.");
                     }
                     break;
-*/              case 4:
+                case 5:
                     flagVisitor();
                     break;
-                case 5:
+                case 6:
                     System.out.println("Returning to main menu...");
                     break;
                 default:
                     System.out.println("Invalid option. Try again.");
             }
-        } while (secChoice != 5);
+        } while (secChoice != 6);
     }
 }
