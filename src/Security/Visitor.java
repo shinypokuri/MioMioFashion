@@ -16,6 +16,9 @@ public class Visitor {
     private String expectedFor;
     private String timeIn;
     private LocalDateTime timeOut;
+    private String status; // ACTIVE, FLAGGED, INACTIVE
+
+    private static final DateTimeFormatter FORMATTER = DateTimeFormatter.ofPattern("yyyy-MM-dd HH:mm:ss");
 
     public Visitor(String visitorID, String name, String email, String reason, String expectedFor) {
         this.visitorID = visitorID;
@@ -25,61 +28,105 @@ public class Visitor {
         this.expectedFor = expectedFor;
         this.timeIn = getCurrentTime();
         this.timeOut = null;
+        this.status = "ACTIVE";
+    }
+
+    private String getCurrentTime() {
+        return LocalDateTime.now().format(FORMATTER);
     }
 
     public String getVisitorID() {
         return visitorID;
     }
 
-    public boolean isActive() {
-        return timeOut == null;
-    }
-
-
-    private String getCurrentTime() {
-        DateTimeFormatter formatter = DateTimeFormatter.ofPattern("yyyy-MM-dd HH:mm:ss");
-        return LocalDateTime.now().format(formatter);
-    }
-
-    public String toFileFormat() {
-        return visitorID + "," + name + "," + email + "," + reason + "," + expectedFor + "," + timeIn + "," + timeOut;
-    }
-    public String getEmail() {
-        return email;
-    }
     public String getName() {
         return name;
     }
 
-    public void setTimeOutToNow() {
-        DateTimeFormatter formatter = DateTimeFormatter.ofPattern("yyyy-MM-dd HH:mm:ss");
-        this.timeOut = LocalDateTime.now();
+    public String getEmail() {
+        return email;
     }
+
+    public String getReason() {
+        return reason;
+    }
+
+    public String getExpectedFor() {
+        return expectedFor;
+    }
+
+    public String getTimeIn() {
+        return timeIn;
+    }
+
+    public String getTimeOutAsString() {
+        return (timeOut != null) ? timeOut.format(FORMATTER) : "null";
+    }
+
+    public boolean isActive() {
+        return status.equalsIgnoreCase("ACTIVE") && timeOut == null;
+    }
+
     public void setTimeIn(String timeIn) {
         this.timeIn = timeIn;
     }
 
-    public void setTimeOutFromString(String timeOutStr) {
-        try {
-            DateTimeFormatter formatter = DateTimeFormatter.ofPattern("yyyy-MM-dd HH:mm:ss");
-            this.timeOut = LocalDateTime.parse(timeOutStr, formatter);
-        } catch (Exception e) {
+    public LocalDateTime getTimeOut() {
+        return timeOut;
+    }
 
-            this.timeOut = LocalDateTime.parse(timeOutStr);
+    public void setTimeOut(LocalDateTime timeOut) {
+        this.timeOut = timeOut;
+    }
+
+    public void setTimeOutToNow() {
+        this.timeOut = LocalDateTime.now();
+        this.status = "INACTIVE";
+    }
+
+    public void setTimeOutFromString(String timeOutStr) {
+        if (timeOutStr == null || timeOutStr.equals("null") || timeOutStr.isEmpty()) {
+            this.timeOut = null;
+            return;
+        }
+
+        try {
+            this.timeOut = LocalDateTime.parse(timeOutStr, FORMATTER);
+        } catch (Exception e) {
+            // fallback if timestamp format differs slightly
+            this.timeOut = LocalDateTime.parse(timeOutStr.replace("T", " "));
         }
     }
 
+    public String getStatus() {
+        return status;
+    }
 
+    public void setStatus(String status) {
+        this.status = status;
+    }
+
+    // ✅ ensures proper commas between every field for file writing
+    public String toFileFormat() {
+        return visitorID + "," +
+                name + "," +
+                email + "," +
+                reason + "," +
+                expectedFor + "," +
+                timeIn + "," +
+                getTimeOutAsString() + "," +
+                status;
+    }
 
     @Override
     public String toString() {
-        DateTimeFormatter formatter = DateTimeFormatter.ofPattern("yyyy-MM-dd HH:mm:ss");
         return "Visitor ID: " + visitorID +
                 ", Name: " + name +
-                ", Reason: " + reason +
                 ", Email: " + email +
+                ", Reason: " + reason +
                 ", Expected For: " + expectedFor +
                 ", Time In: " + timeIn +
-                (timeOut == null ? "" : ", Time Out: " + timeOut.format(formatter));
+                (timeOut == null ? "" : ", Time Out: " + getTimeOutAsString()) +
+                ", Status: " + status;
     }
 }
