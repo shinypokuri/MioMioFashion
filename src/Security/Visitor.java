@@ -106,7 +106,7 @@ public class Visitor {
         this.status = status;
     }
 
-    // ✅ ensures proper commas between every field for file writing
+
     public String toFileFormat() {
         return visitorID + "," +
                 name + "," +
