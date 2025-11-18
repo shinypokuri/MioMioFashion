@@ -1,21 +1,44 @@
 package Marketing;
+
+import java.text.ParseException;
+import java.text.SimpleDateFormat;
+import java.util.ArrayList;
+import java.util.Date;
+import java.util.InputMismatchException;
+import java.util.List;
 import java.util.Scanner;
 
-public class MarketingManager implements Manager {
+public class MarketingManager {
     private MarketingSystem marketingSystem;
+    private List<Command> commands;
+    private Scanner sc;
 
     public MarketingManager(MarketingSystem marketingSystem) {
         this.marketingSystem = marketingSystem;
+        this.commands = new ArrayList<>();
     }
 
-    @Override
+    public void addCommand(Command command) {
+        commands.add(command);
+    }
+
     public void displayMenu(Scanner sc) {
+        this.sc = sc;
+        initializeCommands();
+
         boolean running = true;
         while (running) {
-            System.out.println("Marketing Department Menu:");
-            System.out.println("1. Create new campaign");
-            System.out.println("2. List all campaigns");
-            System.out.println("3. Return to main menu");
+            System.out.println("\n" + "=".repeat(60));
+            System.out.println("         MARKETING DEPARTMENT MENU");
+            System.out.println("=".repeat(60));
+
+            // Dynamically display the commands
+            for (int i = 0; i < commands.size(); i++) {
+                System.out.println((i + 1) + ". " + commands.get(i).displayDescription());
+            }
+
+            System.out.println((commands.size() + 1) + ". Return to main menu");
+            System.out.println("=".repeat(60));
             System.out.print("Enter your choice: ");
 
             int choice = -1;
@@ -28,50 +51,22 @@ public class MarketingManager implements Manager {
                 continue;
             }
 
-            switch (choice) {
-                case 1:
-                    createCampaign(sc);
-                    break;
-                case 2:
-                    marketingSystem.syncCampaignsWithFile("campaigns.txt");
-                    marketingSystem.listCampaigns();
-                    break;
-                case 3:
-                    running = false; // return to main menu
-                    break;
-                default:
-                    System.out.println("Invalid option.");
+            if (choice >= 1 && choice <= commands.size()) {
+                commands.get(choice - 1).execute();
+            } else if (choice == commands.size() + 1) {
+                running = false;
+            } else {
+                System.out.println("Invalid option.");
             }
         }
     }
 
-    public void createCampaign(Scanner sc) {
-
-        System.out.print("Enter campaign name: ");
-        String name = sc.nextLine();
-
-        System.out.print("Enter campaign type: ");
-        String type = sc.nextLine();
-
-        System.out.print("Enter start date: ");
-        String startDate = sc.nextLine();
-
-        System.out.print("Enter end date: ");
-        String endDate = sc.nextLine();
-
-        System.out.print("Enter budget: ");
-        double budget = sc.nextDouble();
-        sc.nextLine(); // consume newline
-
-        System.out.print("Enter target audience: ");
-        String targetAudience = sc.nextLine();
-
-        Campaign campaign = new Campaign(name, type, startDate, endDate, budget, targetAudience);
-        marketingSystem.addCampaign(campaign);
-        marketingSystem.saveToFile("campaigns.txt");
-
-        System.out.println("Campaign created!\n" + campaign);
-
-        // sc.close();
+    private void initializeCommands() {
+        commands.clear(); // Clear in case menu is called multiple times
+        commands.add(new CreateCampaignCommand(marketingSystem, sc));
+        commands.add(new ListCampaignsCommand(marketingSystem, sc));
+        commands.add(new EditCampaignCommand(marketingSystem, sc));
+        commands.add(new RemoveCampaignCommand(marketingSystem, sc));
+        // Add more commands here
     }
 }

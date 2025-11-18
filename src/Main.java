@@ -8,7 +8,6 @@ import Security.SecurityOfficer;
 import Security.VisitorSystem;
 import interfaces.IFileStorage;
 
-
 public class Main {
     public static void main(String[] args) {
         Scanner scanner = new Scanner(System.in);
@@ -56,8 +55,7 @@ public class Main {
                     System.out.println("\n--- Security Module ---");
                     // Dummy values for demo
                     SecurityOfficer officer = new SecurityOfficer(
-                            2001, "Alex Carter", "Security", "Security Officer", 42000.0, visitorSystem
-                    );
+                            2001, "Alex Carter", "Security", "Security Officer", 42000.0, visitorSystem);
 
                     int secChoice;
                     do {

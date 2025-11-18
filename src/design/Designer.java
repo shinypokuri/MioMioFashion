@@ -16,17 +16,37 @@ public class Designer {
         this.collectionIDs = new ArrayList<>();
     }
 
-  
-    public String getDesignerID() { return designerID; }
-    public String getName() { return name; }
-    public String getSpecialization() { return specialization; }
-    public String getEmail() { return email; }
-    public List<String> getCollectionIDs() { return collectionIDs; }
+    public String getDesignerID() {
+        return designerID;
+    }
 
+    public String getName() {
+        return name;
+    }
 
-    public void setName(String name) { this.name = name; }
-    public void setSpecialization(String specialization) { this.specialization = specialization; }
-    public void setEmail(String email) { this.email = email; }
+    public String getSpecialization() {
+        return specialization;
+    }
+
+    public String getEmail() {
+        return email;
+    }
+
+    public List<String> getCollectionIDs() {
+        return collectionIDs;
+    }
+
+    public void setName(String name) {
+        this.name = name;
+    }
+
+    public void setSpecialization(String specialization) {
+        this.specialization = specialization;
+    }
+
+    public void setEmail(String email) {
+        this.email = email;
+    }
 
     public void addCollection(String collectionID) {
         if (!collectionIDs.contains(collectionID)) {
