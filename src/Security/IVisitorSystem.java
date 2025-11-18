@@ -12,6 +12,6 @@ public interface IVisitorSystem {
     void checkOutVisitor(String email);
     void flagVisitor(String email, String reason);
     boolean checkActiveVisitor(String email);
-
     boolean isValidEmail(String email);
+    void cancelFlag(String email);
 }

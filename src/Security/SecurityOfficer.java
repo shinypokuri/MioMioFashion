@@ -36,6 +36,15 @@ public class SecurityOfficer extends Employee {
 
         visitorSystem.registerVisitor(name, email, reason, expectedFor);
     }
+    public void cancelFlag() {
+        Scanner scanner = new Scanner(System.in);
+        System.out.println("\n--- Cancel Visitor Flag ---");
+
+        System.out.print("Enter Visitor Email: ");
+        String email = scanner.nextLine();
+
+        visitorSystem.cancelFlag(email);
+    }
     public void flagVisitor() {
         Scanner scanner = new Scanner(System.in);
         System.out.println("\n--- Flag Suspicious Visitor ---");
@@ -57,7 +66,8 @@ public class SecurityOfficer extends Employee {
             System.out.println("3. Check-Out Visitor");
             System.out.println("4. Check if Visitor is Active");
             System.out.println("5. Flag Suspicious Visitor");
-            System.out.println("6. Exit to Main Menu");
+            System.out.println("6. Cancel Flagging");
+            System.out.println("7. Exit to Main Menu");
             System.out.print("Enter your choice: ");
             secChoice = scanner.nextInt();
             scanner.nextLine();
@@ -96,11 +106,14 @@ public class SecurityOfficer extends Employee {
                     flagVisitor();
                     break;
                 case 6:
+                    cancelFlag();
+                    break;
+                case 7:
                     System.out.println("Returning to main menu...");
                     break;
                 default:
                     System.out.println("Invalid option. Try again.");
             }
-        } while (secChoice != 6);
+        } while (secChoice != 7);
     }
 }

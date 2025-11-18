@@ -104,11 +104,21 @@ public class VisitorSystem implements IVisitorSystem {
     }
     @Override
     public void checkOutVisitor(String email) {
+
+        Scanner sc = new Scanner(System.in);
+        System.out.print("Confirm checkout? (yes/no): ");
+        if (sc.nextLine().trim().equalsIgnoreCase("no")) {
+            System.out.println("Checkout cancelled.");
+            return;
+        }
+
         boolean found = false;
+
         if (!isValidEmail(email)) {
             System.out.println("Invalid email format. Please try again.");
             return;
         }
+
         for (Visitor v : visitors) {
             if (v.getEmail().equalsIgnoreCase(email)) {
                 found = true;
@@ -123,8 +133,8 @@ public class VisitorSystem implements IVisitorSystem {
                         System.out.println("Error updating visitor file. Attempting recovery...");
                         createBackupFile();
                     }
-
                     return;
+
                 } else {
                     System.out.println("Visitor was already checked out: " + v.getEmail());
                     return;
@@ -171,7 +181,7 @@ public class VisitorSystem implements IVisitorSystem {
                         v.getExpectedFor(),
                         timeIn,
                         timeOut,
-                        v.isActive() ? "ACTIVE" : "INACTIVE"
+                        v.getStatus()
                 ));
                 writer.newLine();
             }
@@ -214,5 +224,34 @@ public class VisitorSystem implements IVisitorSystem {
             System.out.println("No active visitor found with this email.");
         }
     }
+    @Override
+    public void cancelFlag(String email) {
+        if (!isValidEmail(email)) {
+            System.out.println("Invalid email format. Please try again.");
+            return;
+        }
 
+        boolean found = false;
+
+        for (Visitor v : visitors) {
+            if (v.getEmail().equalsIgnoreCase(email)) {
+                found = true;
+
+                if (!v.getStatus().startsWith("FLAGGED")) {
+                    System.out.println("This visitor is not flagged. Nothing to cancel.");
+                    return;
+                }
+
+                v.setStatus("ACTIVE");
+                updateVisitorFile();
+
+                System.out.println("Flagging cancelled for: " + email);
+                return;
+            }
+        }
+
+        if (!found) {
+            System.out.println("No visitor found with this email.");
+        }
+    }
 }
