@@ -16,11 +16,11 @@ public interface IEmployeeManager {
 
     /**
      * Updates a specific field of an existing employee.
-     * @param id Employee ID to update.
+     *
+     * @param id          Employee ID to update.
      * @param updatedData The new information of employee.
-     * @return true if update successful, false if failed or invalid field.
      */
-    boolean updateEmployee(int id, Employee updatedData);
+    void updateEmployee(int id, Employee updatedData);
 
     /**
      * Removes an employee from the system.

@@ -43,9 +43,9 @@ public class HRSystem implements IEmployeeManager {
     // UPDATE EMPLOYEE
     // -----------------------------
     @Override
-    public boolean updateEmployee(int id, Employee updatedData) {
+    public void updateEmployee(int id, Employee updatedData) {
         Employee existing = findEmployeeById(id);
-        if (existing == null) return false;
+        if (existing == null) return;
 
         existing.setName(updatedData.getName());
         existing.setDepartment(updatedData.getDepartment());
@@ -53,7 +53,6 @@ public class HRSystem implements IEmployeeManager {
         existing.setSalary(updatedData.getSalary());
 
         saveToFile();
-        return true;
     }
 
     // -----------------------------
