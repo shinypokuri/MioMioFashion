@@ -9,6 +9,8 @@ import Security.IVisitorSystem;
 import Security.Visitor;
 import java.io.*;
 import java.util.*;
+import java.time.LocalDateTime;
+import java.time.format.DateTimeFormatter;
 
 public class VisitorSystem implements IVisitorSystem {
     private List<Visitor> visitors;
@@ -17,9 +19,25 @@ public class VisitorSystem implements IVisitorSystem {
         visitors = new ArrayList<>();
         loadVisitorsFromFile();
     }
+    public boolean isValidEmail(String email) {
+        return email != null && email.matches("^[A-Za-z0-9+_.-]+@[A-Za-z0-9.-]+\\.[A-Za-z]{2,6}$");
+    }
+
 
     @Override
     public void registerVisitor(String name, String email, String reason, String expectedFor) {
+        Scanner sc = new Scanner(System.in);
+        System.out.print("Do you want to continue registration? (yes/no): ");
+        String confirm = sc.nextLine().trim().toLowerCase();
+
+        if (confirm.equals("no") || confirm.equals("n")) {
+            System.out.println("Registration cancelled. No data was saved.");
+            return;
+        }
+        if (!isValidEmail(email)) {
+            System.out.println("Invalid email format. Please try again.");
+            return;
+        }
         for (Visitor v : visitors) {
             if (v.isActive() && v.toString().contains(email)) {
                 System.out.println("Visitor already inside.");
@@ -49,6 +67,11 @@ public class VisitorSystem implements IVisitorSystem {
 
                     if (parts.length >= 7 && !parts[6].equals("null") && !parts[6].isEmpty()) {
                         v.setTimeOutFromString(parts[6]);
+                    }
+                    if (parts.length >= 8) {
+                        v.setStatus(parts[7]);
+                    } else {
+                        v.setStatus("ACTIVE");
                     }
 
                     visitors.add(v);
@@ -81,26 +104,82 @@ public class VisitorSystem implements IVisitorSystem {
     }
     @Override
     public void checkOutVisitor(String email) {
+        boolean found = false;
+        if (!isValidEmail(email)) {
+            System.out.println("Invalid email format. Please try again.");
+            return;
+        }
         for (Visitor v : visitors) {
-            if (v.isActive() && v.getEmail().equalsIgnoreCase(email)) {
-                v.setTimeOutToNow();
-                System.out.println("Visitor checked out successfully: " + v.getName());
-                updateVisitorFile();
-                return;
+            if (v.getEmail().equalsIgnoreCase(email)) {
+                found = true;
+
+                if (v.isActive()) {
+                    v.setTimeOutToNow();
+
+                    try {
+                        updateVisitorFile();
+                        System.out.println("Visitor successfully checked out: " + v.getEmail());
+                    } catch (Exception e) {
+                        System.out.println("Error updating visitor file. Attempting recovery...");
+                        createBackupFile();
+                    }
+
+                    return;
+                } else {
+                    System.out.println("Visitor was already checked out: " + v.getEmail());
+                    return;
+                }
             }
         }
-        System.out.println("No active visitor found with this email.");
+
+        if (!found) {
+            System.out.println("No active visitor found with this email.");
+        }
+    }
+    private void createBackupFile() {
+        try {
+            File original = new File("visitors.txt");
+            File backup = new File("visitors_backup.txt");
+
+            try (FileInputStream in = new FileInputStream(original);
+                 FileOutputStream out = new FileOutputStream(backup)) {
+                byte[] buffer = new byte[1024];
+                int length;
+                while ((length = in.read(buffer)) > 0) {
+                    out.write(buffer, 0, length);
+                }
+            }
+
+            System.out.println("Backup created successfully: visitors_backup.txt");
+        } catch (IOException e) {
+            System.out.println("Backup failed: " + e.getMessage());
+        }
     }
     private void updateVisitorFile() {
-        try (BufferedWriter writer = new BufferedWriter(new FileWriter("visitors.txt"))) {
+        try (BufferedWriter writer = new BufferedWriter(new FileWriter("visitors.txt", false))) {
             for (Visitor v : visitors) {
-                writer.write(v.toFileFormat());
+                String timeIn = (v.getTimeIn() != null) ? v.getTimeIn() : "null";
+                String timeOut = (v.getTimeOut() != null)
+                        ? v.getTimeOut().format(DateTimeFormatter.ofPattern("yyyy-MM-dd HH:mm:ss"))
+                        : "null";
+
+                writer.write(String.join(",",
+                        v.getVisitorID(),
+                        v.getName(),
+                        v.getEmail(),
+                        v.getReason(),
+                        v.getExpectedFor(),
+                        timeIn,
+                        timeOut,
+                        v.isActive() ? "ACTIVE" : "INACTIVE"
+                ));
                 writer.newLine();
             }
         } catch (IOException e) {
-            System.out.println("Error updating visitor file: " + e.getMessage());
+            System.out.println("Error writing visitors file: " + e.getMessage());
         }
     }
+
 
     public boolean checkActiveVisitor(String email) {
         for (Visitor v : visitors) {
@@ -110,4 +189,30 @@ public class VisitorSystem implements IVisitorSystem {
         }
         return false;
     }
+    @Override
+    public void flagVisitor(String email, String reason) {
+        boolean found = false;
+        if (!isValidEmail(email)) {
+            System.out.println("Invalid email format. Please try again.");
+            return;
+        }
+        for (Visitor v : visitors) {
+            if (v.isActive() && v.getEmail().equalsIgnoreCase(email)) {
+                found = true;
+                if (v.getStatus().startsWith("FLAGGED")) {
+                    System.out.println("Visitor already flagged: " + v.getName());
+                    return;
+                }
+                v.setStatus("FLAGGED: " + reason);
+                System.out.println("Visitor flagged for review: " + v.getEmail() + " (" + reason + ")");
+                updateVisitorFile();
+                break;
+            }
+        }
+
+        if (!found) {
+            System.out.println("No active visitor found with this email.");
+        }
+    }
+
 }
