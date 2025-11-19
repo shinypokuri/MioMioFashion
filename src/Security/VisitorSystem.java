@@ -39,7 +39,7 @@ public class VisitorSystem implements IVisitorSystem {
             return;
         }
         for (Visitor v : visitors) {
-            if (v.isActive() && v.toString().contains(email)) {
+            if (v.isActive() && v.getEmail().equalsIgnoreCase(email)) {
                 System.out.println("Visitor already inside.");
                 return;
             }
