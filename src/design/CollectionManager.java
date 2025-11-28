@@ -1,4 +1,6 @@
+import java.util.ArrayList;
 import java.util.HashMap;
+import java.util.List;
 import java.util.Map;
 
 import interfaces.ICollectionManager;
@@ -86,7 +88,6 @@ public class CollectionManager implements ICollectionManager {
         boolean success = fileStorage.writeToFile(filename, collection.toFileString());
 
         if (success) {
-            // Also save all products in the collection
             int productCount = collection.getProductIDs().size();
             if (productCount > 0) {
                 System.out.println("Saving " + productCount + " product(s) in collection...");
@@ -112,4 +113,49 @@ public class CollectionManager implements ICollectionManager {
     public Object getCollection(String collectionID) {
         return collectionCache.get(collectionID);
     }
+
+    @Override
+public List<String> getAllCollectionIDs() {
+    return new ArrayList<>(collectionCache.keySet());
+}
+
+@Override
+public boolean removeCollection(String collectionID) {
+    Collection collection = collectionCache.get(collectionID);
+    
+    if (collection == null) {
+        System.err.println("Collection not found: " + collectionID);
+        return false;
+    }
+    
+    System.out.println("\nRemoving collection: " + collectionID);
+
+    int deletedProducts = 0;
+    for (String productID : collection.getProductIDs()) {
+        String productFilename = "products/" + productID + ".txt";
+        if (fileStorage.deleteFile(productFilename)) {
+            System.out.println("  ✓ Deleted product file: " + productFilename);
+            deletedProducts++;
+        } else {
+            System.err.println("  ✗ Warning: Failed to delete product file: " + productFilename);
+        }
+    }
+    
+    if (collection.getProductIDs().size() > 0) {
+        System.out.println("Deleted " + deletedProducts + " of " + collection.getProductIDs().size() + " product(s).");
+    }
+    
+    String collectionFilename = "collections/" + collectionID + ".txt";
+    boolean collectionDeleted = fileStorage.deleteFile(collectionFilename);
+    
+    if (collectionDeleted) {
+        collectionCache.remove(collectionID);
+        System.out.println("✓ Collection removed successfully: " + collectionID + "\n");
+        return true;
+    } else {
+        System.err.println("✗ Failed to delete collection file: " + collectionFilename + "\n");
+        return false;
+    }
+}
+
 }
