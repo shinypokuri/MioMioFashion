@@ -1,5 +1,0 @@
-Batch ID: BATCH-1762384571679
-Design ID: D001
-Status: Scheduled
-Scheduled Date: Wed Nov 05 17:16:11 CST 2025
-
