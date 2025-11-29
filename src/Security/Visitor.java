@@ -74,6 +74,17 @@ public class Visitor {
     public LocalDateTime getTimeOut() {
         return timeOut;
     }
+    public void setName(String name) {
+        this.name = name;
+    }
+
+    public void setReason(String reason) {
+        this.reason = reason;
+    }
+
+    public void setExpectedFor(String expectedFor) {
+        this.expectedFor = expectedFor;
+    }
 
     public void setTimeOut(LocalDateTime timeOut) {
         this.timeOut = timeOut;
@@ -105,6 +116,8 @@ public class Visitor {
     public void setStatus(String status) {
         this.status = status;
     }
+    public void setEmail(String email) { this.email = email; }
+
 
 
     public String toFileFormat() {
