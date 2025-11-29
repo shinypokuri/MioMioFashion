@@ -43,7 +43,7 @@ public class Main {
                     System.out.println("\n--- Production Department ---");
                     production.ProductionSystem productionSystem = new production.ProductionSystem();
                     production.ProductionManager productionManager = new production.ProductionManager(productionSystem);
-                    productionManager.initiateBatchCreation();
+                    productionManager.displayMenu();  
                     break;
 
                 case 3:

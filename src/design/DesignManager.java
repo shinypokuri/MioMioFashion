@@ -22,6 +22,212 @@ public class DesignManager {
         this.scanner = new Scanner(System.in);
     }
 
+
+    private void updateProductFlow() {
+        System.out.println("\n--- Update Product Information ---");
+        
+        List<String> collectionIDs = collectionManager.getAllCollectionIDs();
+        if (collectionIDs.isEmpty()) {
+            System.out.println("No collections found.");
+            return;
+        }
+        
+        System.out.println("\nAvailable Collections:");
+        for (String collID : collectionIDs) {
+            Object collectionObj = collectionManager.getCollection(collID);
+            if (collectionObj instanceof Collection) {
+                Collection collection = (Collection) collectionObj;
+                System.out.println("  " + collID + " - " + collection.getCollectionName());
+            }
+        }
+        
+        System.out.print("\nEnter Collection ID: ");
+        String collectionID = scanner.nextLine();
+        
+        Object collectionObj = collectionManager.getCollection(collectionID);
+        if (collectionObj == null || !(collectionObj instanceof Collection)) {
+            System.out.println("Collection not found.");
+            return;
+        }
+        
+        Collection collection = (Collection) collectionObj;
+        if (collection.getProductIDs().isEmpty()) {
+            System.out.println("No products in this collection.");
+            return;
+        }
+    
+        System.out.println("\nProducts in " + collection.getCollectionName() + ":");
+        for (String productID : collection.getProductIDs()) {
+            products.Product product = productManager.getProduct(productID);
+            if (product != null) {
+                System.out.println("  " + productID + " - " + product.getProductName() + 
+                                 " (" + product.getCategory() + ")");
+            }
+        }
+        
+        System.out.print("\nEnter Product ID to update: ");
+        String productID = scanner.nextLine();
+        
+        products.Product product = productManager.getProduct(productID);
+        if (product == null) {
+            System.out.println("Product not found.");
+            return;
+        }
+        
+
+        System.out.println("\n--- Current Product Information ---");
+        System.out.println("Product ID: " + product.getProductID());
+        System.out.println("Name: " + product.getProductName());
+        System.out.println("Category: " + product.getCategory());
+        System.out.println("Description: " + product.getDescription());
+        System.out.println("Base Price: $" + product.getBasePrice());
+        
+       
+        Map<String, Object> updates = new HashMap<>();
+        
+        System.out.print("\nEnter new product name (or press Enter to keep current): ");
+        String newName = scanner.nextLine();
+        if (!newName.isEmpty()) {
+            updates.put("productName", newName);
+        }
+        
+        System.out.print("Enter new description (or press Enter to keep current): ");
+        String newDesc = scanner.nextLine();
+        if (!newDesc.isEmpty()) {
+            updates.put("description", newDesc);
+        }
+        
+        System.out.print("Enter new base price (or press Enter to keep current): ");
+        String priceInput = scanner.nextLine();
+        if (!priceInput.isEmpty()) {
+            try {
+                double newPrice = Double.parseDouble(priceInput);
+                updates.put("basePrice", newPrice);
+            } catch (NumberFormatException e) {
+                System.out.println("Invalid price format. Keeping current price.");
+            }
+        }
+        
+        if (product.getCategory().equals("Garment")) {
+            System.out.print("Enter new garment type (or press Enter to keep current): ");
+            String garmentType = scanner.nextLine();
+            if (!garmentType.isEmpty()) {
+                updates.put("garmentType", garmentType);
+            }
+            
+            System.out.print("Enter new fabric type (or press Enter to keep current): ");
+            String fabricType = scanner.nextLine();
+            if (!fabricType.isEmpty()) {
+                updates.put("fabricType", fabricType);
+            }
+        } else if (product.getCategory().equals("Accessory")) {
+            System.out.print("Enter new accessory type (or press Enter to keep current): ");
+            String accessoryType = scanner.nextLine();
+            if (!accessoryType.isEmpty()) {
+                updates.put("accessoryType", accessoryType);
+            }
+            
+            System.out.print("Enter new primary material (or press Enter to keep current): ");
+            String primaryMaterial = scanner.nextLine();
+            if (!primaryMaterial.isEmpty()) {
+                updates.put("primaryMaterial", primaryMaterial);
+            }
+        } else if (product.getCategory().equals("Footwear")) {
+            System.out.print("Enter new shoe type (or press Enter to keep current): ");
+            String shoeType = scanner.nextLine();
+            if (!shoeType.isEmpty()) {
+                updates.put("shoeType", shoeType);
+            }
+            
+            System.out.print("Enter new leather type (or press Enter to keep current): ");
+            String leatherType = scanner.nextLine();
+            if (!leatherType.isEmpty()) {
+                updates.put("leatherType", leatherType);
+            }
+        } else if (product.getCategory().equals("Fragrance")) {
+            System.out.print("Enter new scent family (or press Enter to keep current): ");
+            String scentFamily = scanner.nextLine();
+            if (!scentFamily.isEmpty()) {
+                updates.put("scentFamily", scentFamily);
+            }
+            
+            System.out.print("Enter new concentration (or press Enter to keep current): ");
+            String concentration = scanner.nextLine();
+            if (!concentration.isEmpty()) {
+                updates.put("concentration", concentration);
+            }
+        }
+        
+        if (updates.isEmpty()) {
+            System.out.println("\nNo changes made.");
+            return;
+        }
+        
+        System.out.print("\nConfirm update? (y/n): ");
+        String confirm = scanner.nextLine();
+        if (confirm.equalsIgnoreCase("y") || confirm.equalsIgnoreCase("yes")) {
+            if (productManager.updateProduct(productID, updates)) {
+                System.out.println("\n✓ Product updated successfully!");
+            } else {
+                System.out.println("\n✗ Failed to update product.");
+            }
+        } else {
+            System.out.println("\nUpdate cancelled.");
+        }
+    }
+    
+    private void removeCollectionFlow() {
+        System.out.println("\n--- Remove Product Collection ---");
+        
+        // Display all collections
+        List<String> collectionIDs = collectionManager.getAllCollectionIDs();
+        if (collectionIDs.isEmpty()) {
+            System.out.println("No collections found.");
+            return;
+        }
+        
+        System.out.println("\nAvailable Collections:");
+        for (String collID : collectionIDs) {
+            Object collectionObj = collectionManager.getCollection(collID);
+            if (collectionObj instanceof Collection) {
+                Collection collection = (Collection) collectionObj;
+                System.out.println("  " + collID + " - " + collection.getCollectionName() + 
+                                 " (" + collection.getProductIDs().size() + " products)");
+            }
+        }
+        
+        System.out.print("\nEnter Collection ID to remove: ");
+        String collectionID = scanner.nextLine();
+        
+        Object collectionObj = collectionManager.getCollection(collectionID);
+        if (collectionObj == null || !(collectionObj instanceof Collection)) {
+            System.out.println("Collection not found.");
+            return;
+        }
+        
+        Collection collection = (Collection) collectionObj;
+
+        System.out.println("\n--- Collection to be Removed ---");
+        System.out.println("Collection ID: " + collection.getCollectionID());
+        System.out.println("Name: " + collection.getCollectionName());
+        System.out.println("Season: " + collection.getSeason());
+        System.out.println("Status: " + collection.getStatus());
+        System.out.println("Products: " + collection.getProductIDs().size());
+        
+        System.out.print("\nAre you sure you want to remove this collection? (y/n): ");
+        String confirm = scanner.nextLine();
+        
+        if (confirm.equalsIgnoreCase("y") || confirm.equalsIgnoreCase("yes")) {
+            if (collectionManager.removeCollection(collectionID)) {
+                System.out.println("Collection removed successfully!");
+            } else {
+                System.out.println("Error removing collection.");
+            }
+        } else {
+            System.out.println("Removal cancelled.");
+        }
+    }
+
     public void displayMenu() {
         int choice;
         do {
@@ -31,11 +237,13 @@ public class DesignManager {
             System.out.println("3. Add Product to Collection");
             System.out.println("4. Save Collection");
             System.out.println("5. View Collection Details");
-            System.out.println("6. Back to Main Menu");
+            System.out.println("6. Update Product Information");  // NEW
+            System.out.println("7. Remove Product Collection");   // NEW
+            System.out.println("8. Back to Main Menu");
             System.out.print("Enter your choice: ");
             choice = scanner.nextInt();
             scanner.nextLine(); // consume newline
-
+    
             switch (choice) {
                 case 1:
                     createCollectionFlow();
@@ -53,12 +261,18 @@ public class DesignManager {
                     viewCollectionFlow();
                     break;
                 case 6:
+                    updateProductFlow();  // NEW
+                    break;
+                case 7:
+                    removeCollectionFlow();  // NEW
+                    break;
+                case 8:
                     System.out.println("Returning to main menu...");
                     break;
                 default:
                     System.out.println("Invalid option. Try again.");
             }
-        } while (choice != 6);
+        } while (choice != 8);
     }
 
     private void createCollectionFlow() {

@@ -236,4 +236,116 @@ public class ProductManager implements IProductManager {
     public Product getProduct(String productID) {
         return productCache.get(productID);
     }
+    
+
+    @Override
+public Product loadProduct(String productID) {
+    if (productCache.containsKey(productID)) {
+        return productCache.get(productID);
+    }
+    
+    String filename = "products/" + productID + ".txt";
+    String content = fileStorage.readFromFile(filename);
+    
+    if (content == null) {
+        System.err.println("Product file not found: " + filename);
+        return null;
+    }
+    
+    System.out.println("Product loaded from file: " + filename);
+    return productCache.get(productID);
+}
+
+@Override
+public boolean updateProduct(String productID, Map<String, Object> details) {
+    Product product = productCache.get(productID);
+    
+    if (product == null) {
+        System.err.println("Product not found in cache: " + productID);
+        return false;
+    }
+    
+    if (details.containsKey("productName")) {
+        product.setProductName((String) details.get("productName"));
+    }
+    if (details.containsKey("description")) {
+        product.setDescription((String) details.get("description"));
+    }
+    if (details.containsKey("basePrice")) {
+        product.setBasePrice((Double) details.get("basePrice"));
+    }
+    
+   
+    if (product instanceof Garment) {
+        updateGarment((Garment) product, details);
+    } else if (product instanceof Accessory) {
+        updateAccessory((Accessory) product, details);
+    } else if (product instanceof Footwear) {
+        updateFootwear((Footwear) product, details);
+    } else if (product instanceof Fragrance) {
+        updateFragrance((Fragrance) product, details);
+    }
+    
+    
+    if (!product.validate()) {
+        System.err.println("Product validation failed after update");
+        return false;
+    }
+    
+    return saveProduct(productID);
+}
+
+private void updateGarment(Garment garment, Map<String, Object> details) {
+    if (details.containsKey("garmentType")) {
+        garment.setGarmentType((String) details.get("garmentType"));
+    }
+    if (details.containsKey("fabricType")) {
+        garment.setFabricType((String) details.get("fabricType"));
+    }
+    if (details.containsKey("embellishments")) {
+        garment.setEmbellishments((String) details.get("embellishments"));
+    }
+}
+
+private void updateAccessory(Accessory accessory, Map<String, Object> details) {
+    if (details.containsKey("accessoryType")) {
+        accessory.setAccessoryType((String) details.get("accessoryType"));
+    }
+    if (details.containsKey("primaryMaterial")) {
+        accessory.setPrimaryMaterial((String) details.get("primaryMaterial"));
+    }
+    if (details.containsKey("hardwareFinish")) {
+        accessory.setHardwareFinish((String) details.get("hardwareFinish"));
+    }
+    if (details.containsKey("dimensions")) {
+        accessory.setDimensions((String) details.get("dimensions"));
+    }
+}
+
+private void updateFootwear(Footwear footwear, Map<String, Object> details) {
+    if (details.containsKey("shoeType")) {
+        footwear.setShoeType((String) details.get("shoeType"));
+    }
+    if (details.containsKey("leatherType")) {
+        footwear.setShoeType((String) details.get("leatherType"));
+    }
+    if (details.containsKey("heelHeight")) {
+        footwear.setHeelHeight((String) details.get("heelHeight"));
+    }
+    if (details.containsKey("soleType")) {
+        footwear.setSoleType((String) details.get("soleType"));
+    }
+}
+
+private void updateFragrance(Fragrance fragrance, Map<String, Object> details) {
+    if (details.containsKey("scentFamily")) {
+        fragrance.setScentFamily((String) details.get("scentFamily"));
+    }
+    if (details.containsKey("concentration")) {
+        fragrance.setConcentration((String) details.get("concentration"));
+    }
+    if (details.containsKey("bottleDesign")) {
+        fragrance.setBottleDesign((String) details.get("bottleDesign"));
+    }
+}
 }
