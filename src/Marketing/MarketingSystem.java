@@ -39,13 +39,11 @@ public class MarketingSystem {
         return String.format("CAM%03d", campaignCounter++);
     }
 
-    public void saveToFile(String filename) {
+    public void saveToFile(String filename, Campaign c) {
         try (FileWriter writer = new FileWriter(filename, true)) {
-            for (Campaign c : campaigns) {
-                String line = c.getId() + "," + c.getName() + "," + c.getType() + "," + c.getStartDate() + "," +
-                        c.getEndDate() + "," + c.getBudget() + "," + c.getTargetAudience() + "," + c.getVenue() + "\n";
-                writer.write(line);
-            }
+            String line = c.getId() + "," + c.getName() + "," + c.getType() + "," + c.getStartDate() + "," +
+                    c.getEndDate() + "," + c.getBudget() + "," + c.getTargetAudience() + "," + c.getVenue() + "\n";
+            writer.write(line);
         } catch (IOException e) {
             System.out.println("Error saving campaigns: " + e.getMessage());
         }
@@ -137,11 +135,12 @@ public class MarketingSystem {
         syncCampaignsWithFile("campaigns.txt");
         for (int i = 0; i < campaigns.size(); i++) {
             if (campaigns.get(i).getId().equals(id)) {
-                Campaign removed = campaigns.remove(i);
+                campaigns.remove(i);
                 overwriteFile("campaigns.txt");
                 return true;
             }
         }
+        System.out.println("Campaign with ID " + id + " not found.");
         return false;
     }
 }
