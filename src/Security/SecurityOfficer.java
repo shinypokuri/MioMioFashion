@@ -61,14 +61,12 @@ public class SecurityOfficer extends Employee {
         System.out.print("Enter Visitor Email: ");
         String email = scanner.nextLine();
 
-        // ✅ STOP EARLY if visitor does not exist
         Visitor found = visitorSystem.getVisitorByEmail(email);
         if (found == null) {
             System.out.println("Visitor does not exist.");
             return;
         }
 
-        // Show current info (this matches your use case step 5)
         System.out.println("\nCurrent Visitor Information:");
         System.out.println("Name: " + found.getName());
         System.out.println("Email: " + found.getEmail());
