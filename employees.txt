@@ -1,0 +1,10 @@
+1001,John Smith,HR,HR Manager,75000
+1002,Emily Davis,Design,Fashion Designer,68000
+1003,Michael Brown,Production,Line Supervisor,62000
+1004,Sophia Wilson,Security,Security Officer,55000
+1005,Liam Johnson,Marketing,Marketing Specialist,60000
+1006,Olivia Martinez,HR,Recruiter,58000
+1007,Noah Lee,Production,Machine Operator,50000
+1008,Ava Thompson,Design,Assistant Designer,47000
+1009,William Garcia,Marketing,Social Media Manager,65000
+1010,Isabella Rodriguez,HR,Payroll Specialist,59000

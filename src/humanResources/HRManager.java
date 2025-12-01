@@ -18,7 +18,9 @@ public class HRManager {
             System.out.println("2. View All Employees");
             System.out.println("3. Update Employee");
             System.out.println("4. Terminate Employment");
-            System.out.println("5. Back to Main Menu");
+            System.out.println("5. Generate Payroll Report");
+            System.out.println("6. View Department Summary");
+            System.out.println("7. Back to Main Menu");
             System.out.print("Enter your choice: ");
             choice = getIntInput();
 
@@ -36,12 +38,28 @@ public class HRManager {
                     terminateEmployeeFlow();
                     break;
                 case 5:
+                    hrSystem.generatePayrollReport();
+                    break;
+                case 6:
+                    departmentSummaryFlow();
+                    break;
+                case 7:
                     System.out.println("Returning to main menu...");
                     break;
                 default:
                     System.out.println("Invalid option. Try again.");
             }
-        } while (choice != 5);
+        } while (choice != 7);
+    }
+
+    // -------------------------------
+    // Department Summary Flow
+    // -------------------------------
+    private void departmentSummaryFlow() {
+        System.out.print("Enter Department Name: ");
+        scanner.nextLine(); // consume leftover newline
+        String dept = scanner.nextLine();
+        hrSystem.viewDepartmentSummary(dept);
     }
 
     // -------------------------------

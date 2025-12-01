@@ -28,5 +28,8 @@ public interface IEmployeeManager {
      * @param id Employee ID to remove.
      */
     void terminateEmployee(int id);
+
+    void generatePayrollReport();
+    void viewDepartmentSummary(String department);
 }
 
