@@ -196,8 +196,13 @@ public class DesignManager {
             }
         }
         
-        System.out.print("\nEnter Collection ID to remove: ");
-        String collectionID = scanner.nextLine();
+        System.out.print("\nEnter Collection ID to remove (or 'cancel' to cancel): ");
+        String collectionID = scanner.nextLine().trim();
+        
+        if (collectionID.isEmpty() || collectionID.equalsIgnoreCase("cancel")) {
+            System.out.println("Removal cancelled.");
+            return;
+        }
         
         Object collectionObj = collectionManager.getCollection(collectionID);
         if (collectionObj == null || !(collectionObj instanceof Collection)) {
