@@ -19,10 +19,50 @@ public class ProductManager implements IProductManager {
         this.fileStorage = fileStorage;
         this.productCache = new HashMap<>();
         this.productCounter = 1;
+        loadAllProducts();
     }
 
     public String generateProductID() {
-        return String.format("P%03d", productCounter++);
+        String newID = String.format("P%03d", productCounter++);
+        // Ensure we don't generate an ID that already exists
+        while (productCache.containsKey(newID) || fileStorage.fileExists("products/" + newID + ".txt")) {
+            newID = String.format("P%03d", productCounter++);
+        }
+        return newID;
+    }
+    
+    private void updateProductCounter() {
+        int maxCounter = 0;
+        for (String id : productCache.keySet()) {
+            if (id.startsWith("P") && id.length() == 4) {
+                try {
+                    int num = Integer.parseInt(id.substring(1));
+                    if (num > maxCounter) {
+                        maxCounter = num;
+                    }
+                } catch (NumberFormatException e) {
+                    // Ignore invalid IDs
+                }
+            }
+        }
+        // Also check files
+        List<String> files = fileStorage.listFiles("products");
+        for (String filename : files) {
+            if (filename.endsWith(".txt")) {
+                String id = filename.substring(0, filename.length() - 4);
+                if (id.startsWith("P") && id.length() == 4) {
+                    try {
+                        int num = Integer.parseInt(id.substring(1));
+                        if (num > maxCounter) {
+                            maxCounter = num;
+                        }
+                    } catch (NumberFormatException e) {
+                        // Ignore invalid IDs
+                    }
+                }
+            }
+        }
+        productCounter = maxCounter + 1;
     }
 
     @Override
@@ -234,7 +274,11 @@ public class ProductManager implements IProductManager {
 
     @Override
     public Product getProduct(String productID) {
-        return productCache.get(productID);
+        if (productCache.containsKey(productID)) {
+            return productCache.get(productID);
+        }
+        // Try to load from file if not in cache
+        return loadProduct(productID);
     }
     
 
@@ -247,13 +291,221 @@ public Product loadProduct(String productID) {
     String filename = "products/" + productID + ".txt";
     String content = fileStorage.readFromFile(filename);
     
-    if (content == null) {
+    if (content == null || content.isEmpty()) {
         System.err.println("Product file not found: " + filename);
         return null;
     }
     
-    System.out.println("Product loaded from file: " + filename);
-    return productCache.get(productID);
+    Product product = parseProductFromFile(content);
+    if (product != null) {
+        productCache.put(productID, product);
+        System.out.println("Product loaded from file: " + filename);
+        return product;
+    }
+    
+    return null;
+}
+
+private Product parseProductFromFile(String content) {
+    try {
+        String[] lines = content.split("\n");
+        String productID = null;
+        String productType = null;
+        String productName = null;
+        String description = null;
+        double basePrice = 0.0;
+        String collectionID = null;
+        Map<String, String> fields = new HashMap<>();
+        Map<String, List<String>> listFields = new HashMap<>();
+        
+        for (String line : lines) {
+            line = line.trim();
+            if (line.isEmpty() || line.equals("PRODUCT_START") || line.equals("PRODUCT_END")) {
+                continue;
+            }
+            
+            int colonIndex = line.indexOf(':');
+            if (colonIndex > 0) {
+                String key = line.substring(0, colonIndex).trim();
+                String value = line.substring(colonIndex + 1).trim();
+                
+                switch (key) {
+                    case "ProductID":
+                        productID = value;
+                        break;
+                    case "ProductType":
+                        productType = value;
+                        break;
+                    case "ProductName":
+                        productName = value;
+                        break;
+                    case "Description":
+                        description = value;
+                        break;
+                    case "BasePrice":
+                        try {
+                            basePrice = Double.parseDouble(value);
+                        } catch (NumberFormatException e) {
+                            basePrice = 0.0;
+                        }
+                        break;
+                    case "CollectionID":
+                        collectionID = value.isEmpty() ? null : value;
+                        break;
+                    default:
+                        // Check if it's a list field (comma-separated or single value)
+                        // Common list fields: Colors, Sizes, MaterialIDs, TopNotes, MiddleNotes, BaseNotes
+                        if (key.equals("Colors") || key.equals("Sizes") || key.equals("MaterialIDs") || 
+                            key.equals("TopNotes") || key.equals("MiddleNotes") || key.equals("BaseNotes")) {
+                            List<String> list = new java.util.ArrayList<>();
+                            if (!value.isEmpty()) {
+                                if (value.contains(",")) {
+                                    // Multiple values separated by commas
+                                    for (String item : value.split(",")) {
+                                        String trimmed = item.trim();
+                                        if (!trimmed.isEmpty()) {
+                                            list.add(trimmed);
+                                        }
+                                    }
+                                } else {
+                                    // Single value
+                                    list.add(value.trim());
+                                }
+                            }
+                            listFields.put(key, list);
+                        } else {
+                            fields.put(key, value);
+                        }
+                        break;
+                }
+            }
+        }
+        
+        if (productID == null || productType == null || productName == null) {
+            return null;
+        }
+        
+        Product product = null;
+        switch (productType) {
+            case "Garment":
+                product = new Garment(
+                    productID, productName, description, basePrice, collectionID,
+                    fields.getOrDefault("GarmentType", ""),
+                    fields.getOrDefault("FabricType", ""),
+                    fields.getOrDefault("Embellishments", "")
+                );
+                if (listFields.containsKey("Colors")) {
+                    for (String color : listFields.get("Colors")) {
+                        ((Garment) product).addColor(color);
+                    }
+                }
+                if (listFields.containsKey("Sizes")) {
+                    for (String size : listFields.get("Sizes")) {
+                        ((Garment) product).addSize(size);
+                    }
+                }
+                if (listFields.containsKey("MaterialIDs")) {
+                    for (String material : listFields.get("MaterialIDs")) {
+                        product.addMaterial(material);
+                    }
+                }
+                break;
+                
+            case "Accessory":
+                product = new Accessory(
+                    productID, productName, description, basePrice, collectionID,
+                    fields.getOrDefault("AccessoryType", ""),
+                    fields.getOrDefault("PrimaryMaterial", ""),
+                    fields.getOrDefault("HardwareFinish", ""),
+                    fields.getOrDefault("Dimensions", "")
+                );
+                if (listFields.containsKey("MaterialIDs")) {
+                    for (String material : listFields.get("MaterialIDs")) {
+                        product.addMaterial(material);
+                    }
+                }
+                break;
+                
+            case "Footwear":
+                product = new Footwear(
+                    productID, productName, description, basePrice, collectionID,
+                    fields.getOrDefault("ShoeType", ""),
+                    fields.getOrDefault("materialType", ""),
+                    fields.getOrDefault("HeelHeight", ""),
+                    fields.getOrDefault("SoleType", "")
+                );
+                if (listFields.containsKey("Sizes")) {
+                    for (String size : listFields.get("Sizes")) {
+                        ((Footwear) product).addSize(size);
+                    }
+                }
+                if (listFields.containsKey("MaterialIDs")) {
+                    for (String material : listFields.get("MaterialIDs")) {
+                        product.addMaterial(material);
+                    }
+                }
+                break;
+                
+            case "Fragrance":
+                product = new Fragrance(
+                    productID, productName, description, basePrice, collectionID,
+                    fields.getOrDefault("ScentFamily", ""),
+                    fields.getOrDefault("Concentration", ""),
+                    fields.getOrDefault("BottleDesign", "")
+                );
+                if (listFields.containsKey("TopNotes")) {
+                    for (String note : listFields.get("TopNotes")) {
+                        ((Fragrance) product).addTopNote(note);
+                    }
+                }
+                if (listFields.containsKey("MiddleNotes")) {
+                    for (String note : listFields.get("MiddleNotes")) {
+                        ((Fragrance) product).addMiddleNote(note);
+                    }
+                }
+                if (listFields.containsKey("BaseNotes")) {
+                    for (String note : listFields.get("BaseNotes")) {
+                        ((Fragrance) product).addBaseNote(note);
+                    }
+                }
+                if (listFields.containsKey("MaterialIDs")) {
+                    for (String material : listFields.get("MaterialIDs")) {
+                        product.addMaterial(material);
+                    }
+                }
+                break;
+                
+            default:
+                System.err.println("Unknown product type: " + productType);
+                return null;
+        }
+        
+        return product;
+    } catch (Exception e) {
+        System.err.println("Error parsing product from file: " + e.getMessage());
+        e.printStackTrace();
+        return null;
+    }
+}
+
+public void loadAllProducts() {
+    List<String> files = fileStorage.listFiles("products");
+    int loadedCount = 0;
+    
+    for (String filename : files) {
+        if (filename.endsWith(".txt")) {
+            String productID = filename.substring(0, filename.length() - 4);
+            if (loadProduct(productID) != null) {
+                loadedCount++;
+            }
+        }
+    }
+    
+    updateProductCounter();
+    
+    if (loadedCount > 0) {
+        System.out.println("Loaded " + loadedCount + " product(s) from files.");
+    }
 }
 
 @Override

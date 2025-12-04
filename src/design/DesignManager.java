@@ -178,8 +178,6 @@ public class DesignManager {
     
     private void removeCollectionFlow() {
         System.out.println("\n--- Remove Product Collection ---");
-        
-        // Display all collections
         List<String> collectionIDs = collectionManager.getAllCollectionIDs();
         if (collectionIDs.isEmpty()) {
             System.out.println("No collections found.");
@@ -233,6 +231,91 @@ public class DesignManager {
         }
     }
 
+    private void removeProductFromCollectionFlow() {
+        System.out.println("\n--- Remove Product from Collection ---");
+        
+        List<String> collectionIDs = collectionManager.getAllCollectionIDs();
+        if (collectionIDs.isEmpty()) {
+            System.out.println("No collections available");
+            return;
+        }
+        
+        System.out.println("\nAvailable Collections:");
+        for (String collID : collectionIDs) {
+            Object collectionObj = collectionManager.getCollection(collID);
+            if (collectionObj instanceof Collection) {
+                Collection collection = (Collection) collectionObj;
+                System.out.println("  " + collID + " - " + collection.getCollectionName());
+            }
+        }
+        
+        System.out.print("\nEnter Collection ID (or 'cancel' to cancel): ");
+        String collectionID = scanner.nextLine().trim();
+        
+        if (collectionID.isEmpty() || collectionID.equalsIgnoreCase("cancel")) {
+            System.out.println("Removal cancelled. Returning to main menu.");
+            return;
+        }
+        
+        Object collectionObj = collectionManager.getCollection(collectionID);
+        if (collectionObj == null || !(collectionObj instanceof Collection)) {
+            System.out.println("Collection not found.");
+            return;
+        }
+        
+        Collection collection = (Collection) collectionObj;
+    
+        if (collection.getProductIDs().isEmpty()) {
+            System.out.println("Collection has no products");
+            return;
+        }
+        
+        System.out.println("\nProducts in " + collection.getCollectionName() + ":");
+        for (String productID : collection.getProductIDs()) {
+            products.Product product = productManager.getProduct(productID);
+            if (product != null) {
+                System.out.println("  " + productID + " - " + product.getProductName() + 
+                                 " (" + product.getCategory() + ")");
+            } else {
+                System.out.println("  " + productID + " - [Product not loaded]");
+            }
+        }
+        
+        System.out.print("\nEnter Product ID to remove (or 'cancel' to cancel): ");
+        String productID = scanner.nextLine().trim();
+        
+        if (productID.isEmpty() || productID.equalsIgnoreCase("cancel")) {
+            System.out.println("Removal cancelled. Returning to main menu.");
+            return;
+        }
+
+        if (!collection.getProductIDs().contains(productID)) {
+            System.out.println("Product not found in this collection.");
+            return;
+        }
+        
+        products.Product product = productManager.getProduct(productID);
+        String productName = (product != null) ? product.getProductName() : productID;
+        System.out.print("\nAre you sure you want to remove product " + productID + 
+                        " (" + productName + ") from collection " + collectionID + "? (y/n): ");
+        String confirm = scanner.nextLine();
+        
+
+        if (confirm.equalsIgnoreCase("y") || confirm.equalsIgnoreCase("yes")) {
+            if (collectionManager.removeProductFromCollection(collectionID, productID)) {
+                if (collectionManager.saveCollection(collectionID)) {
+                    System.out.println("Product successfully removed from collection.");
+                } else {
+                    System.out.println("Product removed from collection, but failed to save collection.");
+                }
+            } else {
+                System.out.println("Failed to remove product from collection.");
+            }
+        } else {
+            System.out.println("Removal cancelled. Returning to main menu.");
+        }
+    }
+
     public void displayMenu() {
         int choice;
         do {
@@ -244,7 +327,8 @@ public class DesignManager {
             System.out.println("5. View Collection Details");
             System.out.println("6. Update Product Information");  // NEW
             System.out.println("7. Remove Product Collection");   // NEW
-            System.out.println("8. Back to Main Menu");
+            System.out.println("8. Remove Product from Collection");  // NEW
+            System.out.println("9. Back to Main Menu");
             System.out.print("Enter your choice: ");
             choice = scanner.nextInt();
             scanner.nextLine(); // consume newline
@@ -272,12 +356,15 @@ public class DesignManager {
                     removeCollectionFlow();  // NEW
                     break;
                 case 8:
+                    removeProductFromCollectionFlow();  // NEW
+                    break;
+                case 9:
                     System.out.println("Returning to main menu...");
                     break;
                 default:
                     System.out.println("Invalid option. Try again.");
             }
-        } while (choice != 8);
+        } while (choice != 9);
     }
 
     private void createCollectionFlow() {

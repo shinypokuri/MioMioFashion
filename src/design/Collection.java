@@ -43,6 +43,7 @@ public class Collection {
     public void setDesignTheme(String designTheme) { this.designTheme = designTheme; }
     public void setPriceTier(String priceTier) { this.priceTier = priceTier; }
     public void setStatus(String status) { this.status = status; }
+    public void setCreationDate(LocalDate creationDate) { this.creationDate = creationDate; }
 
     public void addProduct(String productID) {
         if (!productIDs.contains(productID)) {

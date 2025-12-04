@@ -8,6 +8,7 @@ public interface ICollectionManager {
     String createCollection(String collectionName, String season, 
                            String designTheme, String priceTier, String designerID);
     boolean addProductToCollection(String collectionID, String productID);
+    boolean removeProductFromCollection(String collectionID, String productID);
     boolean saveCollection(String collectionID);
     Object getCollection(String collectionID);
     
