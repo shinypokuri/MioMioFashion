@@ -1,13 +1,14 @@
 PRODUCT_START
 ProductID:P001
-ProductType:Accessory
-ProductName:Mio Collar
-Description:Cat Collar
+ProductType:Garment
+ProductName:Shirt
+Description:Bigger
 BasePrice:10.0
-CollectionID:null
-AccessoryType:Cat Collar
-PrimaryMaterial:Cotton
-HardwareFinish:Matte
-Dimensions:10x10
+CollectionID:C002
+GarmentType:Shirt
+FabricType:Cotton
+Colors:Red
+Sizes:L
+Embellishments:None
 MaterialIDs:
 PRODUCT_END
