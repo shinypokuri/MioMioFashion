@@ -54,10 +54,48 @@ public class SecurityOfficer extends Employee {
         String reason = scanner.nextLine();
         visitorSystem.flagVisitor(email, reason);
     }
+    public void updateVisitorInformation() {
+        Scanner scanner = new Scanner(System.in);
+        System.out.println("\n--- Update Visitor Information ---");
+
+        System.out.print("Enter Visitor Email: ");
+        String email = scanner.nextLine();
+
+        Visitor found = visitorSystem.getVisitorByEmail(email);
+        if (found == null) {
+            System.out.println("Visitor does not exist.");
+            return;
+        }
+
+        System.out.println("\nCurrent Visitor Information:");
+        System.out.println("Name: " + found.getName());
+        System.out.println("Email: " + found.getEmail());
+        System.out.println("Reason: " + found.getReason());
+        System.out.println("Expected For: " + found.getExpectedFor());
+        System.out.println("Status: " + (found.isActive() ? "ACTIVE" : "INACTIVE"));
+        System.out.println("--------------------------------------------");
+
+        // Now ask for new fields
+        System.out.print("Enter New Name (press Enter to keep current): ");
+        String newName = scanner.nextLine();
+
+        System.out.print("Enter New Reason (press Enter to keep current): ");
+        String newReason = scanner.nextLine();
+
+        System.out.print("Enter New Expected Department/Person (press Enter to keep current): ");
+        String newExpectedFor = scanner.nextLine();
+
+        System.out.print("Enter New Email (press Enter to keep current): ");
+        String newEmail = scanner.nextLine();
+
+        // Pass values to your logic
+        visitorSystem.updateVisitorInfo(email, newName, newReason, newExpectedFor, newEmail);
+    }
+
 
     public void displayMenu() {
         Scanner scanner = new Scanner(System.in);
-        int secChoice;
+        int secChoice=0;
 
         do {
             System.out.println("\n====== Security Department Menu ======");
@@ -67,11 +105,18 @@ public class SecurityOfficer extends Employee {
             System.out.println("4. Check if Visitor is Active");
             System.out.println("5. Flag Suspicious Visitor");
             System.out.println("6. Cancel Flagging");
-            System.out.println("7. Exit to Main Menu");
+            System.out.println("7. Remove Visitor Record");
+            System.out.println("8. Update Visitor Information");
+            System.out.println("9. Exit to Main Menu");
             System.out.print("Enter your choice: ");
-            secChoice = scanner.nextInt();
-            scanner.nextLine();
+            String choiceInput = scanner.nextLine();
 
+            try {
+                secChoice = Integer.parseInt(choiceInput);
+            } catch (NumberFormatException e) {
+                System.out.println("Invalid input. Please enter a number from 1 to 9.");
+                continue;
+            }
             switch (secChoice) {
                 case 1:
                     registerVisitor();
@@ -109,11 +154,19 @@ public class SecurityOfficer extends Employee {
                     cancelFlag();
                     break;
                 case 7:
-                    System.out.println("Returning to main menu...");
+                    System.out.print("Enter Visitor Email to Remove Record: ");
+                    String removeEmail = scanner.nextLine();
+                    visitorSystem.removeVisitor(removeEmail);
                     break;
+                case 8:
+                    updateVisitorInformation();
+                    break;
+
+                case 9:
+                    System.out.println("Returning to main menu...");
                 default:
                     System.out.println("Invalid option. Try again.");
             }
-        } while (secChoice != 7);
+        } while (secChoice != 9);
     }
 }

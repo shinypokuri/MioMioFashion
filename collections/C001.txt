@@ -1,0 +1,11 @@
+COLLECTION_START
+CollectionID:C001
+CollectionName:1
+Season:Spring
+DesignTheme:S
+PriceTier:Budget
+Status:Draft
+CreationDate:2025-12-01
+DesignerID:D001
+ProductIDs:
+COLLECTION_END

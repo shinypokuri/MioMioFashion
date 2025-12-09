@@ -98,7 +98,7 @@ public class CreateCampaignCommand implements Command {
 
         Campaign campaign = new Campaign(id, name, type, startDate, endDate, budget, targetAudience, venue);
         marketingSystem.addCampaign(campaign);
-        marketingSystem.saveToFile("campaigns.txt");
+        marketingSystem.saveToFile("campaigns.txt", campaign);
 
         System.out.println("\n" + "=".repeat(60));
         System.out.println("           CAMPAIGN CREATED SUCCESSFULLY!");

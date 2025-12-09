@@ -67,6 +67,8 @@ public class MarketingManager {
         commands.add(new ListCampaignsCommand(marketingSystem, sc));
         commands.add(new EditCampaignCommand(marketingSystem, sc));
         commands.add(new RemoveCampaignCommand(marketingSystem, sc));
+        commands.add(new SearchCampaignCommand(marketingSystem, sc));
+        commands.add(new SortCampaignCommand(marketingSystem, sc));
         // Add more commands here
     }
 }
