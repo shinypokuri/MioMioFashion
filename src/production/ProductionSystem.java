@@ -8,8 +8,8 @@ public class ProductionSystem implements IProductionSystem {
     private FileHandler fileHandler;
     private boolean machineAvailable = true;
     private Scanner scanner = new Scanner(System.in);
-
     private Map<String, ProductionBatch> batchRecords = new HashMap<>();
+    private static final Set<String> VALID_IDS = Set.of("D001", "D002", "D003", "D004", "D005");
 
     public ProductionSystem() {
         this.inventory = new Inventory();
@@ -18,8 +18,7 @@ public class ProductionSystem implements IProductionSystem {
 
     @Override
     public boolean validateDesign(String designID) {
-        boolean valid = designID.toUpperCase().startsWith("D");
-        return valid;
+        return VALID_IDS.contains(designID);
     }
 
     public ProductionBatch createBatch(String designID) {
@@ -38,7 +37,6 @@ public class ProductionSystem implements IProductionSystem {
             return;
         }
 
-        //:OOOO
         System.out.print("[System] Is machine available? (yes/no): ");
         machineAvailable = scanner.nextLine().trim().equalsIgnoreCase("yes");
 
@@ -46,13 +44,15 @@ public class ProductionSystem implements IProductionSystem {
             queueBatchForLater(designID);
             return; 
         }
-        //---------------------
 
-        // Check material availability
-        if (!inventory.checkMaterialAvailability(designID)) {
-            inventory.generateShortageReport(designID);
-            return;
-        }
+        // NEW: get design requirements
+       Design design = new DesignCatalog().getDesign(designID);
+
+    // NEW: consume materials
+    if (!inventory.consumeMaterials(design.getMaterialRequirements())) {
+        System.out.println("[System] Not enough materials.");
+        return;
+    }
 
         // Create batch
         ProductionBatch batch = createBatch(designID);
@@ -131,7 +131,6 @@ public class ProductionSystem implements IProductionSystem {
     }
 
 
-
     @Override
     public void inspectBatch(String batchID) {
         ProductionBatch batch = batchRecords.get(batchID);
@@ -200,6 +199,10 @@ public class ProductionSystem implements IProductionSystem {
         }
 
         fileHandler.write("batch.txt", sb.toString(), false); 
+    }
+
+    public Inventory getInventory() {
+        return inventory;
     }
     
 }

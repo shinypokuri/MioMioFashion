@@ -8,4 +8,5 @@ public interface IInventory {
     void updateMaterialsFile();
     void generateShortageReport(String designID);
     List<Material> getMaterials();
+    boolean replenishMaterial(String name, int quantity);
 }

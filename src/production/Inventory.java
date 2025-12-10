@@ -18,9 +18,11 @@ public class Inventory implements IInventory {
         if (lines.isEmpty()) {
             // Default data if no file exists
             materials.add(new Material("Cotton", 100));
-            materials.add(new Material("Silk", 50));
-            materials.add(new Material("Denim", 80));
-            System.out.println("[Inventory] Loaded default materials list.");
+            materials.add(new Material("Silk", 100));
+            materials.add(new Material("Denim", 100));
+            materials.add(new Material("Linen", 100));
+            materials.add(new Material("Polyester", 100));
+            materials.add(new Material("Rayon", 100));
         } else {
             for (String line : lines) {
                 String[] parts = line.split(",");
@@ -47,7 +49,6 @@ public class Inventory implements IInventory {
 
     @Override
     public void updateMaterialsFile() {
-        for (Material m : materials) m.reduceQuantity(10); // Simulate usage
         StringBuilder sb = new StringBuilder();
         for (Material m : materials) {
             sb.append(m.getName()).append(",").append(m.getQuantity()).append("\n");
@@ -73,4 +74,48 @@ public class Inventory implements IInventory {
     public List<Material> getMaterials() {
         return materials;
     }
+
+    @Override
+    public boolean replenishMaterial(String name, int quantity) {
+        for (Material m : materials) {
+            if (m.getName().equalsIgnoreCase(name)) {
+                m.restock(quantity);
+                updateMaterialsFile();
+                System.out.println("[Inventory] Material replenished successfully.");
+                return true;
+            }
+        }
+
+        System.out.println("[Inventory] Material not found!");
+        return false;
+    }
+
+    public boolean consumeMaterials(Map<String, Integer> requirements) {
+        for (String material : requirements.keySet()) {
+            Material m = findMaterial(material);
+            int needed = requirements.get(material);
+
+            if (m == null || m.getQuantity() < needed) {
+                System.out.println("[Inventory] Not enough " + material);
+                return false;
+            }
+        }
+
+        for (String material : requirements.keySet()) {
+            Material m = findMaterial(material);
+            int needed = requirements.get(material);
+            m.reduceQuantity(needed);
+        }
+
+        updateMaterialsFile();
+        return true;
+    }
+
+    private Material findMaterial(String name) {
+        for (Material m : materials) {
+            if (m.getName().equalsIgnoreCase(name)) return m;
+        }
+        return null;
+    }
+
 }

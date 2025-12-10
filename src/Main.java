@@ -23,7 +23,7 @@ public class Main {
 
         int choice;
         do {
-            System.out.println("\n====== ABC Fashion Management System ======");
+            System.out.println("\n====== Mio Mio Fashion Management System ======");
             System.out.println("1. Human Resources");
             System.out.println("2. Production");
             System.out.println("3. Design");
