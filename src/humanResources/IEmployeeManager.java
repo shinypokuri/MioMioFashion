@@ -30,14 +30,6 @@ public interface IEmployeeManager {
     void terminateEmployee(int id);
 
     /**
-     * Generates a payroll report for all employees.
-     * The report shows each employee's ID, name, and salary,
-     * calculates the total payroll, prints it to the console,
-     * and saves it to a file named "PayrollReport.txt".
-     */
-    void generatePayrollReport();
-
-    /**
      * Generates a summary report for a specific department.
      * The report lists all employees in the department, calculates
      * the total number of employees and average salary, prints it

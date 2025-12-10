@@ -93,38 +93,6 @@ public class HRSystem implements IEmployeeManager {
     }
 
     // -----------------------------
-    // GENERATE PAYROLL REPORT
-    // -----------------------------
-    @Override
-    public void generatePayrollReport() {
-        if (employees.isEmpty()) {
-            System.out.println("No employees to generate payroll.");
-            return;
-        }
-
-        double totalPayroll = 0;
-        StringBuilder report = new StringBuilder("\n--- Payroll Report ---\n");
-
-        for (Employee e : employees) {
-            report.append("ID: ").append(e.getId())
-                    .append(", Name: ").append(e.getName())
-                    .append(", Salary: $").append(e.getSalary()).append("\n");
-            totalPayroll += e.getSalary();
-        }
-
-        report.append("Total Payroll: $").append(totalPayroll).append("\n");
-        System.out.println(report);
-
-        // Save report to file
-        try (PrintWriter pw = new PrintWriter(new FileWriter("PayrollReport.txt"))) {
-            pw.print(report);
-            System.out.println("Payroll report saved to PayrollReport.txt");
-        } catch (IOException e) {
-            System.out.println("Error saving payroll report: " + e.getMessage());
-        }
-    }
-
-    // -----------------------------
     // VIEW DEPARTMENT SUMMARY
     // -----------------------------
     @Override
