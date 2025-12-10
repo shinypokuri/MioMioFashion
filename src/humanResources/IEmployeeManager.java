@@ -28,5 +28,23 @@ public interface IEmployeeManager {
      * @param id Employee ID to remove.
      */
     void terminateEmployee(int id);
+
+    /**
+     * Generates a payroll report for all employees.
+     * The report shows each employee's ID, name, and salary,
+     * calculates the total payroll, prints it to the console,
+     * and saves it to a file named "PayrollReport.txt".
+     */
+    void generatePayrollReport();
+
+    /**
+     * Generates a summary report for a specific department.
+     * The report lists all employees in the department, calculates
+     * the total number of employees and average salary, prints it
+     * to the console, and saves it to a file named "[Department]_Summary.txt".
+     *
+     * @param department The department to generate the summary for.
+     */
+    void viewDepartmentSummary(String department);
 }
 
