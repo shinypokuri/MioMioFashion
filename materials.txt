@@ -1,5 +1,5 @@
-Cotton,105
-Silk,100
+Cotton,110
+Silk,110
 Denim,100
 Linen,100
 Polyester,100

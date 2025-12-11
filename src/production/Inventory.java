@@ -76,19 +76,24 @@ public class Inventory implements IInventory {
     }
 
     @Override
-    public boolean replenishMaterial(String name, int quantity) {
-        for (Material m : materials) {
-            if (m.getName().equalsIgnoreCase(name)) {
-                m.restock(quantity);
-                updateMaterialsFile();
-                System.out.println("[Inventory] Material replenished successfully.");
-                return true;
-            }
-        }
+public boolean replenishMaterial(String name, int quantity) {
+Material target = findMaterial(name);
 
-        System.out.println("[Inventory] Material not found!");
-        return false;
-    }
+
+if (target == null) {
+System.out.println("[Inventory] Material not found!");
+return false;
+}
+
+// Replenish material
+target.restock(quantity);
+updateMaterialsFile();
+
+// Timestamp success message
+String timestamp = new Date().toString();
+System.out.println("[Inventory] Material replenished successfully at " + timestamp + ".");
+return true;
+}
 
     public boolean consumeMaterials(Map<String, Integer> requirements) {
         for (String material : requirements.keySet()) {
