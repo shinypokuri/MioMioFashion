@@ -1,0 +1,6 @@
+Cotton,105
+Silk,100
+Denim,100
+Linen,100
+Polyester,100
+Rayon,100

@@ -112,19 +112,23 @@ public class ProductionManager {
     System.out.print("Enter material name to replenish: ");
     String name = sc.nextLine().trim();
 
-    boolean exists = false;
+    Material target = null;
     for (Material m : system.getInventory().getMaterials()) {
         if (m.getName().equalsIgnoreCase(name)) {
-            exists = true;
+            target = m;
             break;
         }
     }
 
-    if (!exists) {
+    if (target == null) {
         System.out.println("[Inventory] Material not found!");
         System.out.println("[System] Replenishment failed.");
-        return; 
+        return;
     }
+
+    System.out.println("[Inventory] Current quantity of " 
+                       + target.getName() + ": " 
+                       + target.getQuantity() + " units.");
 
     int qty = 0;
     while (true) {
@@ -136,10 +140,10 @@ public class ProductionManager {
 
             if (qty <= 0) {
                 System.out.println("[System] Quantity must be a positive number.");
-                continue;  
+                continue;
             }
 
-            break; 
+            break;
 
         } catch (NumberFormatException e) {
             System.out.println("[System] Invalid number. Enter a positive whole number.");
