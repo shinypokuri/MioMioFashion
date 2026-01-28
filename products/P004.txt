@@ -1,0 +1,14 @@
+PRODUCT_START
+ProductID:P004
+ProductType:Garment
+ProductName:XYZ
+Description:XYZ
+BasePrice:10.0
+CollectionID:C002
+GarmentType:XYZ
+FabricType:XYZ
+Colors:REd
+Sizes:L
+Embellishments:XYZ
+MaterialIDs:
+PRODUCT_END

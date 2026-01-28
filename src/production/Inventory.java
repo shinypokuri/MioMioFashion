@@ -89,11 +89,24 @@ return false;
 target.restock(quantity);
 updateMaterialsFile();
 
+
+
+
 // Timestamp success message
 String timestamp = new Date().toString();
+String logEntry = 
+    "Replenished: " + target.getName() +
+    " | Added: " + quantity +
+    " | New Qty: " + target.getQuantity() +
+    " | At: " + timestamp + "\n";
+
+
+// Append log entry to file
+fileHandler.write("ReplenishmentLog.txt", logEntry, true);
 System.out.println("[Inventory] Material replenished successfully at " + timestamp + ".");
 return true;
 }
+
 
     public boolean consumeMaterials(Map<String, Integer> requirements) {
         for (String material : requirements.keySet()) {

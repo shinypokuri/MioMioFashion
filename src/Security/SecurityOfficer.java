@@ -165,7 +165,7 @@ public class SecurityOfficer extends Employee {
                 case 9:
                     System.out.println("Returning to main menu...");
                 default:
-                    System.out.println("Invalid option. Try again.");
+                    //System.out.println("Invalid option. Try again.");
             }
         } while (secChoice != 9);
     }

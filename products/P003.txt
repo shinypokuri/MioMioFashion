@@ -1,0 +1,13 @@
+PRODUCT_START
+ProductID:P003
+ProductType:Accessory
+ProductName:ABC
+Description:ABC
+BasePrice:10.0
+CollectionID:C001
+AccessoryType:ABC
+PrimaryMaterial:ABC
+HardwareFinish:ABC
+Dimensions:10
+MaterialIDs:
+PRODUCT_END

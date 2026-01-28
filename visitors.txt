@@ -1,0 +1,2 @@
+e2e12467-8b60-4338-9cf6-9a51609099bb,mrc,mrc@gmail.com,venue,design,2025-12-11 16:17:35,null,ACTIVE
+081fb48f-eefc-47c2-bd6e-02d849973c9f,maria,mr@gmail.com,venue,marketing,2025-12-11 16:17:58,null,ACTIVE

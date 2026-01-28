@@ -1,0 +1,7 @@
+
+--- Department Summary for HR ---
+Employee {ID=1001, Name='John Smith', Department='HR', Job Title='HR Manager', Salary=$75000.0}
+Employee {ID=1006, Name='Olivia Martinez', Department='HR', Job Title='Recruiter', Salary=$58000.0}
+Employee {ID=1010, Name='Isabella Rodriguez', Department='HR', Job Title='Payroll Specialist', Salary=$59000.0}
+Total Employees: 3
+Average Salary: $64000.0
